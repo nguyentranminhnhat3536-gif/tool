@@ -1,0 +1,15 @@
+# Netscape HTTP Cookie File
+# https://curl.haxx.se/rfc/cookie_spec.html
+# This is a generated file! Do not edit.
+
+.facebook.com	TRUE	/	TRUE	1829804095	sb	YIqjau-SE4GRaMhsUra_rJ1N
+.facebook.com	TRUE	/	TRUE	1823663985	ps_l	1
+.facebook.com	TRUE	/	TRUE	1823663985	ps_n	1
+.facebook.com	TRUE	/	TRUE	1795664878	locale	vi_VN
+.facebook.com	TRUE	/	TRUE	1795848895	dpr	1.125
+.facebook.com	TRUE	/	TRUE	1795848895	wd	1707x811
+.facebook.com	TRUE	/	TRUE	1829782106	datr	buoAa-cf0QsXinASVI7Afq-n
+.facebook.com	TRUE	/	TRUE	1826780096	c_user	61596792179789
+.facebook.com	TRUE	/	TRUE	1803020096	fr	1dfDq7qXHbWKcdwqu.AWeaZhy9ugXFVOA8N07rk4-v7QH9Df1cYdXQUz09IDSYYR_zx6E.BrAUBX..AAA.0.0.BrAUBX.AWcEWzZaCJDItpNh4bHMyxj40h0
+.facebook.com	TRUE	/	TRUE	1826780096	xs	20%3A-5x4NWa9_G9qtg%3A2%3A1795244116%3A-1%3A-1%3A%3AAc0KHzP-qjnMdhLUrWML7WOtNOxw-e_qITet1sPFwg
+.facebook.com	TRUE	/	TRUE	0	presence	C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1795244097794%2C%22v%22%3A1%7D

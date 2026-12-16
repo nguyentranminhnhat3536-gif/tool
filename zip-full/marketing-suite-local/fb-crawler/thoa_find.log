@@ -1,0 +1,22 @@
+keyword 'du học châu âu': total unique so far 47
+keyword 'du học đức': total unique so far 91
+keyword 'du học phần lan': total unique so far 134
+keyword 'du học ba lan': total unique so far 155
+keyword 'xkld châu âu': total unique so far 187
+keyword 'xuất khẩu lao động đức': total unique so far 219
+keyword 'lao động rumani': total unique so far 255
+keyword 'lao động hungary': total unique so far 255
+keyword 'định cư châu âu': total unique so far 276
+keyword 'visa schengen': total unique so far 322
+keyword 'du học nghề đức' attempt 1 failed: Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://www.facebook.com/groups/se
+keyword 'du học nghề đức': total unique so far 343
+keyword 'du học ý': total unique so far 363
+keyword 'du học tây ban nha': total unique so far 390
+keyword 'du học hà lan': total unique so far 403
+keyword 'du học thụy điển': total unique so far 428
+keyword 'du học na uy': total unique so far 441
+keyword 'du học đan mạch': total unique so far 464
+keyword 'du học áo': total unique so far 469
+FOUND: 469 groups -> /home/ethan/fb-crawler/thoa_newgroups.json

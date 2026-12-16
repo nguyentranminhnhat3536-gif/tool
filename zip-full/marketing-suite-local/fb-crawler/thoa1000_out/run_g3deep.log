@@ -1,0 +1,5 @@
+[15:51:49] START group=2463400817229073 steps=[1400, 1750, 2100] preloaded=1103
+[16:12:40] step 1400: status=ok account=main returned=1400 new_unique=298 total_unique=1401 took=1251s
+[16:12:40] rest 100s before step 1750
+[16:39:20] step 1750: CALL ERROR timed out
+[16:39:20] rest 100s before step 2100

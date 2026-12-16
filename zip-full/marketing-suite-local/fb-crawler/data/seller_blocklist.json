@@ -1,0 +1,24 @@
+{
+  "note": "Blocklist seller HeySoft — điểm danh thủ công từ đợt soi tay 34 lead job-1795619170 (26/11/2026). Thêm UID mới khi phát hiện seller đăng lặp. KHÔNG đưa Madiad vào: kết luận đợt chấm 25/11 là khách (chủ shop pin chia sẻ kinh nghiệm).",
+  "uids": [
+    {"uid": "100088172410585", "name": "Mộc Hoa", "note": "content marketing đăng lặp nhiều nhóm"},
+    {"uid": "100082000194959", "name": "Trần Ngọc Tiến", "note": "bán 350+ mẫu web dựng sẵn, giá từ 899K"},
+    {"uid": "100018272714684", "name": "Nguyễn Tuấn", "note": "tự nhận chuyên làm website bán hàng"},
+    {"uid": "100035346605898", "name": "Hồ Ánh Dương", "note": "seller: nhắn mình tư vấn"},
+    {"uid": "100026118367951", "name": "Hoàng Vũ", "note": "quảng cáo agency MARKEE"},
+    {"uid": "100006587642347", "name": "Hòa Phạm", "note": "đăng quảng cáo HU Web Service"},
+    {"uid": "61558107696028", "name": "Lê Xuân Dương", "note": "seller: tag e vào, tư vấn qua Zalo"},
+    {"uid": "100013101751722", "name": "Huỳnh Đứcc", "note": "comment tư vấn của seller"},
+    {"uid": "100034301977936", "name": "Nguyễn Quang Huy", "note": "nhận làm đồ án web"},
+    {"uid": "61583057543531", "name": "Lan Ngọc Minh Designer", "note": "designer tự quảng cáo"},
+    {"uid": "61573140930958", "name": "Lenbai-sales", "note": "sales đi chào redesign"},
+    {"uid": "100045707290283", "name": "Nguyễn Trung Kiên", "note": "tự nhận có kinh nghiệm làm web bán hàng"},
+    {"uid": "61594659005268", "name": "AIFY", "note": "agency trả lời tư vấn"},
+    {"uid": "61577895539221", "name": "Huy Lê", "note": "seller ivi.vn bán mẫu web/host"},
+    {"uid": "100069528395694", "name": "Thụy Thảo", "note": "chào dịch vụ web + Ads"},
+    {"uid": "100032924831704", "name": "Kiên Tập Sáo", "note": "seller trả lời câu móc khách"},
+    {"uid": "61583148316036", "name": "Designer Đáng Yêu", "note": "seller đăng bài hướng dẫn chào hàng"},
+    {"uid": "61552672630393", "name": "Betech", "note": "công ty chào giải pháp web"},
+    {"uid": "61589065034709", "name": "Học Bá Minh Khang", "note": "seller: ai cần web/app nhắn mình"}
+  ]
+}

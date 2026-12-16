@@ -1,0 +1,6 @@
+2026/11/29-15:11:26.536 1ce9cc Reusing MANIFEST /home/ethan/fb-crawler/data/fb-profile-acc3/Default/IndexedDB/https_www.facebook.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/29-15:11:26.537 1ce9cc Recovering log #259
+2026/11/29-15:11:26.553 1ce9cc Reusing old log /home/ethan/fb-crawler/data/fb-profile-acc3/Default/IndexedDB/https_www.facebook.com_0.indexeddb.leveldb/000259.log 
+2026/11/29-15:11:26.571 1ce9cd Level-0 table #265: started
+2026/11/29-15:11:26.591 1ce9cd Level-0 table #265: 1621624 bytes OK
+2026/11/29-15:11:26.594 1ce9cd Delete type=0 #259

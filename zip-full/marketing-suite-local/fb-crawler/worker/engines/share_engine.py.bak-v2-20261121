@@ -1,0 +1,267 @@
+"""Share engine — PILOT: share a Facebook Page post into a group.
+
+WHY THIS EXISTS: Meta removed the Groups API + publish_to_groups on
+2024-04-22, so no API/n8n node can post into a group. The only remaining
+route is a real logged-in browser session — the same session this worker
+already reuses for crawling (see playwright_engine). n8n orchestrates
+(queue, rotation, captions, logging); this engine is only the hand that
+clicks Share.
+
+SAFETY DESIGN:
+- dry_run=True is the DEFAULT and touches nothing on Facebook: it only
+  validates inputs and reports whether a session file is present.
+- Live mode stops immediately on login wall / checkpoint and reports the
+  status (login_required / checkpoint) — it never tries to log in, never
+  sees a password, never bypasses a check.
+- One call = one share into one group. Pacing/rotation/circuit-breaking
+  live in n8n, not here.
+- The Facebook share-dialog DOM changes often: every step that cannot be
+  found returns a precise status (share_button_not_found,
+  group_option_not_found, group_not_found_in_dialog, post_button_not_found)
+  so the first live pilot run can calibrate selectors from real evidence
+  instead of guessing silently.
+"""
+from __future__ import annotations
+
+import re
+
+from . import playwright_engine as pe
+
+ENGINE_NAME = "share-playwright"
+
+_POST_URL_HINTS = ("/posts/", "story_fbid", "/share/", "/videos/", "photo")
+# NOTE: the pilot account's Facebook UI language is RUSSIAN (learned from
+# the live dialog sample on 2026-11-21: header "Публикация"), so Russian
+# labels are first-class here, not a fallback.
+_SHARE_LABELS = ("share", "chia se", "chia sẻ", "поделиться")
+_GROUP_OPTION_LABELS = ("share to a group", "share in a group",
+                        "chia sẻ lên nhóm", "chia sẻ vào nhóm",
+                        "chia se len nhom", "chia se vao nhom",
+                        "поделиться в группе", "в группе")
+_POST_BUTTON_LABELS = ("post", "share now", "share", "đăng bài", "đăng",
+                       "chia sẻ ngay", "chia sẻ", "dang",
+                       "опубликовать", "поделиться")
+
+
+def validate_share_inputs(post_url: str, group_id: str) -> str | None:
+    """Return an error string, or None when inputs look shareable."""
+    url = (post_url or "").strip()
+    if "facebook.com" not in url:
+        return "post_url must be a facebook.com URL"
+    if not any(h in url for h in _POST_URL_HINTS):
+        return "post_url does not look like a post/video/photo URL"
+    gid = (group_id or "").strip()
+    if not gid or "/" in gid or " " in gid:
+        return "group_id must be a numeric id or group slug"
+    return None
+
+
+def _find_clickable(page, labels, role="button"):
+    """First visible element whose accessible name / text matches a label."""
+    for label in labels:
+        try:
+            loc = page.get_by_role(role, name=re.compile(label, re.I))
+            if loc.count() and loc.first.is_visible():
+                return loc.first
+        except Exception:
+            pass
+    return None
+
+
+_DEBUG_JS = r"""
+() => {
+  const vis = el => !!(el.offsetWidth || el.offsetHeight);
+  const btns = [];
+  document.querySelectorAll('button, [role="button"]').forEach(b => {
+    if (!vis(b)) return;
+    const t = ((b.getAttribute('aria-label') || '') + ' ' + (b.innerText || '')).trim().slice(0, 70);
+    if (t) btns.push(t);
+  });
+  const dlgs = [];
+  document.querySelectorAll('[role="dialog"]').forEach(d => {
+    if (vis(d)) dlgs.push((d.innerText || '').slice(0, 220).replace(/\n/g, ' | '));
+  });
+  return {buttons: btns.slice(0, 60), dialogs: dlgs.slice(0, 5),
+          url: location.href};
+}
+"""
+
+
+def share_post_to_group(post_url: str, group_id: str, group_name: str = "",
+                        caption: str = "", dry_run: bool = True,
+                        debug: bool = False) -> dict:
+    """Share one post into one group. Never raises for FB-side problems."""
+    err = validate_share_inputs(post_url, group_id)
+    if err:
+        return {"status": "invalid_input", "detail": err,
+                "group_id": group_id, "post_url": post_url}
+    base = {"group_id": group_id, "group_name": group_name,
+            "post_url": post_url, "engine_used": ENGINE_NAME}
+    if dry_run:
+        return {**base, "status": "dry_run_ok",
+                "session_present": pe.session_present(),
+                "detail": "validated only — nothing was clicked or posted"}
+    if not pe.session_present():
+        return {**base, "status": "login_required",
+                "detail": "no browser session on worker"}
+    pw, ctx = pe._open_context()
+    try:
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        page.goto(post_url, wait_until="domcontentloaded", timeout=60000)
+        pe._human_pause(page)
+        status = pe._classify_page(page.url, page.inner_text("body")[:2000])
+        if status:
+            return {**base, "status": status}
+        # The action bar renders late on permalink pages — retry with
+        # scroll + longer pauses before giving up (flaky on 2026-11-21).
+        btn = None
+        for _try in range(3):
+            btn = _find_clickable(page, _SHARE_LABELS)
+            if btn is not None:
+                break
+            try:
+                page.mouse.wheel(0, 600)
+            except Exception:
+                pass
+            pe._human_pause(page, 3.0, 5.0)
+        if btn is None:
+            detail = page.url
+            if debug:
+                try:
+                    import json as _json
+                    detail += " debug=" + _json.dumps(
+                        page.evaluate(_DEBUG_JS), ensure_ascii=False)[:1800]
+                except Exception as exc:
+                    detail += f" debug failed: {exc}"
+            return {**base, "status": "share_button_not_found",
+                    "detail": detail}
+        btn.click()
+        pe._human_pause(page)
+        opt = _find_clickable(page, _GROUP_OPTION_LABELS, role="menuitem") \
+            or _find_clickable(page, _GROUP_OPTION_LABELS)
+        if opt is None:
+            return {**base, "status": "group_option_not_found",
+                    "detail": page.url}
+        opt.click()
+        pe._human_pause(page)
+        # Group picker: search by name when we have one, else by id slug.
+        # Short distinctive prefix matches better than the full group name
+        # (dialog truncates long names and diacritics must match exactly).
+        query = (group_name or group_id).strip()
+        short_q = query[:24].strip()
+        typed = False
+        for role in ("searchbox", "textbox"):
+            try:
+                box = page.get_by_role(role).first
+                if box.count() and box.is_visible():
+                    box.fill(short_q)
+                    typed = True
+                    break
+            except Exception:
+                pass
+        if not typed:
+            for selector in ('input[type="search"]', 'input[placeholder]'):
+                try:
+                    box = page.locator(selector).first
+                    if box.count() and box.is_visible():
+                        box.fill(short_q)
+                        typed = True
+                        break
+                except Exception:
+                    pass
+        pe._human_pause(page)
+        entry = None
+        for probe in (short_q, query):
+            if not probe:
+                continue
+            try:
+                loc = page.get_by_text(probe, exact=False)
+                if loc.count() and loc.first.is_visible():
+                    entry = loc.first
+                    break
+            except Exception:
+                pass
+            entry = _find_clickable(page, (re.escape(probe),), role="option") \
+                or _find_clickable(page, (re.escape(probe),))
+            if entry is not None:
+                break
+        if entry is None:
+            sample = ""
+            try:
+                dlg = page.locator('div[role="dialog"]').first
+                if dlg.count():
+                    sample = (dlg.inner_text() or "")[:400].replace("\n", " | ")
+            except Exception:
+                pass
+            return {**base, "status": "group_not_found_in_dialog",
+                    "detail": f"typed={typed} query={short_q} dialog={sample}"}
+        # The matched text is usually a <span> inside the real clickable
+        # row — a plain click on it times out. Climb to the row first,
+        # then force-click as a last resort.
+        try:
+            entry.click(timeout=8000)
+        except Exception:
+            row = entry.locator(
+                "xpath=ancestor::*[@role='button' or @role='option' "
+                "or @role='listitem'][1]")
+            if row.count():
+                row.first.click(timeout=8000)
+            else:
+                entry.click(force=True, timeout=8000)
+        pe._human_pause(page)
+        if caption:
+            try:
+                box = page.locator('div[role="textbox"]').first
+                if box.count() and box.is_visible():
+                    box.click()
+                    page.keyboard.type(caption)
+            except Exception:
+                pass
+            pe._human_pause(page)
+        post_btn = None
+        try:
+            # The composer is usually the LAST dialog in the DOM (the post
+            # viewer sits behind it) — scan dialogs back to front.
+            dlgs = page.locator('div[role="dialog"]')
+            for di in range(dlgs.count() - 1, -1, -1):
+                dlg = dlgs.nth(di)
+                for label in _POST_BUTTON_LABELS:
+                    loc = dlg.get_by_role("button", name=re.compile(label, re.I))
+                    if loc.count() and loc.first.is_visible():
+                        post_btn = loc.first
+                        break
+                if post_btn is not None:
+                    break
+        except Exception:
+            pass
+        if post_btn is None:
+            post_btn = _find_clickable(page, _POST_BUTTON_LABELS)
+        if post_btn is None:
+            sample = ""
+            try:
+                dlg = page.locator('div[role="dialog"]').first
+                if dlg.count():
+                    sample = (dlg.inner_text() or "")[:400].replace("\n", " | ")
+            except Exception:
+                pass
+            if debug:
+                try:
+                    import json as _json
+                    sample = _json.dumps(page.evaluate(_DEBUG_JS),
+                                         ensure_ascii=False)[:1800]
+                except Exception as exc:
+                    sample = f"debug failed: {exc}"
+            return {**base, "status": "post_button_not_found",
+                    "detail": f"{page.url} dialog={sample}"}
+        post_btn.click()
+        pe._human_pause(page, 3.0, 6.0)
+        status = pe._classify_page(page.url, page.inner_text("body")[:2000])
+        if status:
+            return {**base, "status": status}
+        return {**base, "status": "shared",
+                "detail": "share dialog completed without a wall/error"}
+    except Exception as exc:
+        return {**base, "status": "error", "detail": str(exc)[:300]}
+    finally:
+        ctx.close()
+        pw.stop()

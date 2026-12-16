@@ -1,0 +1,11 @@
+[14:14:42] START group=1462739271121556 steps=[550, 800, 1050] preloaded=0
+[14:17:59] step 550: status=ok account=main returned=550 new_unique=550 total_unique=550 took=196s
+[14:17:59] rest 100s before step 800
+[14:25:26] step 800: status=ok account=acc3 returned=800 new_unique=250 total_unique=800 took=347s
+[14:25:26] rest 100s before step 1050
+[14:28:28] step 1050: status=ok account=acc4 returned=189 new_unique=0 total_unique=800 took=81s
+[14:28:28] DONE group=1462739271121556 total_unique=800 wall_hits={}
+[17:10:28] START group=1462739271121556 steps=[1300] preloaded=800
+[17:35:28] step 1300: CALL ERROR timed out
+[17:35:28] DONE group=1462739271121556 total_unique=800 wall_hits={}
+[17:36:19] START group=1462739271121556 steps=[1300] preloaded=800

@@ -1,0 +1,40 @@
+Xlib:  extension "DPMS" missing on display ":99".
+
+The VNC desktop is:      localhost:0
+PORT=5900
+WebSocket server settings:
+  - Listen on 127.0.0.1:6080
+  - Web server. Web root: /usr/share/novnc
+  - No SSL/TLS support (no cert file)
+  - proxying from 127.0.0.1:6080 to localhost:5900
+[1218803:1218803:1125/082859.633879:ERROR:viz_main_impl.cc(181)] Exiting GPU process due to errors during initialization
+[1218871:1218871:1125/082859.809612:ERROR:viz_main_impl.cc(181)] Exiting GPU process due to errors during initialization
+[1218848:1218868:1125/082859.937483:ERROR:command_buffer_proxy_impl.cc(131)] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[1218770:1218785:1125/082900.436219:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.StartServiceByName: object_path= /org/freedesktop/DBus: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1218770:1218770:1125/082900.820345:ERROR:interface_endpoint_client.cc(725)] Message 0 rejected by interface blink.mojom.WidgetHost
+[1218887:1218887:1125/082901.677765:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0302E0084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218770:1218786:1125/082903.984015:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1218770:1218786:1125/082926.066511:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1218770:1218786:1125/083007.221273:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1218770:1218786:1125/083151.448082:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1219261:1219261:1125/083159.573671:ERROR:gpu_blocklist.cc(71)] Unable to get gpu adapter
+[1218770:1218786:1125/083432.862681:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1218887:1218887:1125/083446.966350:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0602E0084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083446.976182:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0302E0084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083447.080928:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A080700084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083447.103047:ERROR:gl_utils.cc(426)] [.WebGL-0x14ec02e57f00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1218887:1218887:1125/083447.362644:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0B0700084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083459.445382:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0602E0084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083459.511101:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0302E0084240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083459.560430:ERROR:gl_utils.cc(426)] [.WebGL-0x14ec019ab100]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1218887:1218887:1125/083459.748248:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A020B30684240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083500.043918:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0C0B20684240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083500.680473:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0C0B20684240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218887:1218887:1125/083510.055183:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A050B30684240000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1218846:1219468:1125/083516.113672:ERROR:ffmpeg_common.cc(970)] Unsupported pixel format: -1
+[1218846:1219468:1125/083517.052710:ERROR:ffmpeg_common.cc(970)] Unsupported pixel format: -1
+[1218770:1218786:1125/083540.716727:ERROR:connection_factory_impl.cc(483)] ConnectionHandler failed with net error: -2
+In exit
+caught signal: 15
+extra[1] signal: -1
+X connection to :99 broken (explicit kill or server shutdown).

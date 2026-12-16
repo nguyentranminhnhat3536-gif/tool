@@ -1,0 +1,17 @@
+[00:33:46] run2 start
+[00:33:46] g2 (1360717211707629) attempt 1
+[00:34:17] g2 attempt 1 size=15126
+[00:34:17] g2 FINAL size=15126
+[00:44:17] g3 (2463400817229073) attempt 1
+[00:44:54] g3 attempt 1 size=18378
+[00:44:54] g3 FINAL size=18378
+[00:54:54] g4 (625882943761423) attempt 1
+[00:55:20] g4 attempt 1 size=17691
+[00:55:20] g4 FINAL size=17691
+[01:05:20] g6 (1512966080262871) attempt 1
+[01:05:45] g6 attempt 1 size=17235
+[01:05:45] g6 FINAL size=17235
+[01:15:45] g7 (700865495552910) attempt 1
+[01:16:15] g7 attempt 1 size=17591
+[01:16:15] g7 FINAL size=17591
+[01:26:15] RUN2 ALL DONE

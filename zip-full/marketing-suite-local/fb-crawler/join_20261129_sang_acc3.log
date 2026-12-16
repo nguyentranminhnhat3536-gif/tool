@@ -1,0 +1,5 @@
+batch: 4 groups
+[1/4] 780842605949719 -> joined
+[2/4] nguyengiabao -> checkpoint
+ABORT: session trouble, stopping batch
+JOIN BATCH DONE

@@ -1,0 +1,233 @@
+"""Playwright engine — FALLBACK for group feed/search, and the ONLY
+engine for the HeyBay member list and profile About.
+
+No open-source tool scrapes Facebook group member lists reliably, so
+/crawl/group-members stays on a real logged-in browser session. The
+session lives in a persistent-context directory on the server volume
+(env FB_USER_DATA_DIR, default /data/fb-profile). It is created ONCE by
+a human logging in on the server itself — this code never logs in, never
+sees a password, and stops immediately on checkpoint / login walls.
+
+All Playwright imports are lazy so unit tests (and /health) never launch
+a browser.
+"""
+from __future__ import annotations
+
+import os
+import random
+import time
+from typing import Optional
+
+ENGINE_NAME = "playwright"
+
+CHECKPOINT_MARKERS = ("checkpoint", "xac minh danh tinh", "verify your identity",
+                      "security check")
+LOGIN_MARKERS = ("/login", "dang nhap de tiep tuc", "log in to continue",
+                 "you must log in", "đăng nhập để tiếp tục",
+                 "tiếp tục dưới tên", "continue as")
+LOGIN_FORM_MARKERS = ("email hoặc điện thoại", "email or phone", "mật khẩu")
+
+
+def user_data_dir() -> str:
+    return os.environ.get("FB_USER_DATA_DIR", "/data/fb-profile")
+
+
+def session_present() -> bool:
+    d = user_data_dir()
+    try:
+        return os.path.isdir(d) and len(os.listdir(d)) > 0
+    except OSError:
+        return False
+
+
+def _classify_page(url: str, text_sample: str) -> Optional[str]:
+    low = (url + " " + (text_sample or "")).lower()
+    if any(m in low for m in CHECKPOINT_MARKERS):
+        return "checkpoint"
+    if any(m in low for m in LOGIN_MARKERS):
+        return "login_required"
+    return None
+
+
+
+def _inject_cookies_file(ctx) -> None:
+    """Inject FB_COOKIES_FILE (Netscape format) into a fresh context.
+
+    Cookies added this way do not reliably persist into the on-disk
+    profile, so every launch re-injects from the file — replacing the
+    file is enough to refresh the session.
+    """
+    path = os.environ.get("FB_COOKIES_FILE")
+    if not path or not os.path.exists(path):
+        return
+    cookies = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 7:
+                    continue
+                domain, _flag, cpath, secure, expires, name, value = parts[:7]
+                c = {"name": name, "value": value, "domain": domain,
+                     "path": cpath or "/", "secure": secure.upper() == "TRUE"}
+                try:
+                    exp = int(expires)
+                    if exp > 0:
+                        c["expires"] = exp
+                except ValueError:
+                    pass
+                cookies.append(c)
+    except OSError:
+        return
+    if cookies:
+        try:
+            ctx.add_cookies(cookies)
+        except Exception:
+            pass
+
+
+def _open_context():
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as exc:
+        raise RuntimeError(f"playwright not installed: {exc}") from exc
+    pw = sync_playwright().start()
+    ctx = pw.chromium.launch_persistent_context(
+        user_data_dir(), headless=True,
+        args=["--no-sandbox", "--disable-dev-shm-usage"])
+    _inject_cookies_file(ctx)
+    return pw, ctx
+
+
+def _human_pause(page, lo=2.0, hi=5.0):
+    page.wait_for_timeout(int(random.uniform(lo, hi) * 1000))
+
+
+_EXTRACT_POSTS_JS = r"""
+() => {
+  const arts = document.querySelectorAll('div[role="article"]');
+  const out = [];
+  arts.forEach(a => {
+    const text = (a.innerText || '').trim();
+    if (!text) return;
+    let postUrl = '', authorName = '', authorUrl = '';
+    a.querySelectorAll('a[href]').forEach(l => {
+      const h = l.getAttribute('href') || '';
+      if (!postUrl && (h.includes('/posts/') || h.includes('story_fbid'))) postUrl = l.href;
+      if (!authorUrl && (h.includes('/user/') || h.includes('profile.php'))) {
+        authorUrl = l.href; authorName = (l.innerText || '').trim();
+      }
+    });
+    const imgs = [];
+    a.querySelectorAll('img[alt]').forEach(im => { if (im.alt) imgs.push(im.alt); });
+    out.push({post_url: postUrl, author_name: authorName, author_url: authorUrl,
+              time: '', text: text, image_texts: imgs, author_comments: []});
+  });
+  return out;
+}
+"""
+
+_EXTRACT_MEMBERS_JS = r"""
+() => {
+  const out = []; const seen = new Set();
+  document.querySelectorAll('a[href]').forEach(l => {
+    const h = l.getAttribute('href') || '';
+    if (!(h.includes('/user/') || h.includes('profile.php?id='))) return;
+    const clean = l.href.split('?')[0];
+    if (seen.has(clean)) return; seen.add(clean);
+    const block = l.closest('div[role="listitem"], div') || l;
+    out.push({name: (l.innerText || '').trim(),
+              profile_url: clean,
+              headline: (block.innerText || '').trim().slice(0, 300),
+              intro: '', is_page: h.includes('/pages/') || false});
+  });
+  return out.filter(m => m.name);
+}
+"""
+
+
+def fetch_group_posts(group_id: str, max_scrolls: int = 10) -> dict:
+    """Returns {posts, status}. Never raises for FB-side problems."""
+    if not session_present():
+        return {"posts": [], "status": "login_required"}
+    pw, ctx = _open_context()
+    try:
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        page.goto(f"https://www.facebook.com/groups/{group_id}",
+                  wait_until="domcontentloaded", timeout=60000)
+        _human_pause(page)
+        status = _classify_page(page.url, page.inner_text("body")[:2000])
+        if status:
+            return {"posts": [], "status": status}
+        for _ in range(max(1, max_scrolls)):
+            page.mouse.wheel(0, 3000)
+            _human_pause(page)
+        posts = page.evaluate(_EXTRACT_POSTS_JS)
+        if not posts:
+            body_low = page.inner_text("body")[:3000].lower()
+            if any(m in body_low for m in LOGIN_FORM_MARKERS):
+                return {"posts": [], "status": "login_required"}
+        return {"posts": posts, "status": "ok"}
+    except Exception as exc:
+        return {"posts": [], "status": "error", "detail": str(exc)[:300]}
+    finally:
+        ctx.close(); pw.stop()
+
+
+def fetch_group_members(group_id: str, max_members: int = 500) -> dict:
+    if not session_present():
+        return {"members": [], "status": "login_required"}
+    pw, ctx = _open_context()
+    try:
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        page.goto(f"https://www.facebook.com/groups/{group_id}/members",
+                  wait_until="domcontentloaded", timeout=60000)
+        _human_pause(page)
+        status = _classify_page(page.url, page.inner_text("body")[:2000])
+        if status:
+            return {"members": [], "status": status}
+        members: list[dict] = []
+        seen: set[str] = set()
+        stalls = 0
+        while len(members) < max_members and stalls < 3:
+            batch = page.evaluate(_EXTRACT_MEMBERS_JS)
+            added = 0
+            for m in batch:
+                if m["profile_url"] not in seen:
+                    seen.add(m["profile_url"]); members.append(m); added += 1
+            stalls = stalls + 1 if added == 0 else 0
+            page.mouse.wheel(0, 3000)
+            _human_pause(page)
+        if not members:
+            body_low = page.inner_text("body")[:3000].lower()
+            if any(m in body_low for m in LOGIN_FORM_MARKERS):
+                return {"members": [], "status": "login_required"}
+        return {"members": members[:max_members], "status": "ok"}
+    except Exception as exc:
+        return {"members": [], "status": "error", "detail": str(exc)[:300]}
+    finally:
+        ctx.close(); pw.stop()
+
+
+def fetch_profile_about(profile_url: str) -> dict:
+    if not session_present():
+        return {"about_text": "", "page_name": "", "status": "login_required"}
+    pw, ctx = _open_context()
+    try:
+        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        page.goto(profile_url, wait_until="domcontentloaded", timeout=60000)
+        _human_pause(page)
+        status = _classify_page(page.url, page.inner_text("body")[:2000])
+        if status:
+            return {"about_text": "", "page_name": "", "status": status}
+        text = page.inner_text("body")
+        title = page.title()
+        return {"about_text": text[:5000], "page_name": title, "status": "ok"}
+    except Exception as exc:
+        return {"about_text": "", "page_name": "", "status": "error",
+                "detail": str(exc)[:300]}
+    finally:
+        ctx.close(); pw.stop()

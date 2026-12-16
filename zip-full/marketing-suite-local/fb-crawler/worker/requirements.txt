@@ -1,0 +1,11 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+httpx==0.28.1
+beautifulsoup4==4.12.3
+# PRIMARY Facebook engine (kevinzg/facebook-scraper). Last upstream tagged
+# release is v0.2.59 (2022) — old and best-effort; it is isolated behind
+# worker/engines/facebook_scraper_engine.py so it can be swapped out.
+facebook-scraper==0.2.59
+# Fallback / member-list engine
+playwright==1.49.1

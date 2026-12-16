@@ -1,0 +1,7 @@
+[13:18:13] START group=2463400817229073 steps=[600, 850, 1100] preloaded=0
+[13:22:16] step 600: status=ok account=main returned=600 new_unique=600 total_unique=600 took=243s
+[13:22:16] rest 100s before step 850
+[13:30:52] step 850: status=ok account=acc3 returned=850 new_unique=253 total_unique=853 took=415s
+[13:30:52] rest 100s before step 1100
+[13:45:46] step 1100: status=ok account=acc4 returned=1100 new_unique=250 total_unique=1103 took=794s
+[13:45:46] DONE group=2463400817229073 total_unique=1103 wall_hits={}
