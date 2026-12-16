@@ -1,0 +1,20 @@
+[Unit]
+Description=Marketing Suite Panel (Rust) — FB/Web/Seeding/SEO
+After=network.target
+
+[Service]
+Type=simple
+User=ethan
+WorkingDirectory=/home/ethan/marketing-suite
+Environment=PORT=3462
+Environment=PANEL_DATA=/home/ethan/marketing-suite/data
+Environment=PANEL_TOKEN_FILE=/home/ethan/marketing-suite/.token
+Environment=CRAWLER_BIN=/home/ethan/fb-group-crawler/fb-group-crawler
+Environment=WEB_BIN=/home/ethan/web-crawler/web-crawler
+Environment=SEO_BIN=/home/ethan/seo-tool/seo-tool
+ExecStart=/usr/bin/xvfb-run -a /home/ethan/marketing-suite/marketing-suite
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

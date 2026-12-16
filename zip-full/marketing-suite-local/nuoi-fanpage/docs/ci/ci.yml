@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compile all modules
+        run: python -m compileall -q app.py config core models ui utils
+
+      - name: Import smoke test
+        run: |
+          python - <<'PY'
+          from config import settings
+          from models.database import get_db
+          from core.nurture import get_nurture_engine
+          from core.publisher import get_publisher
+          from core.safety import SafetyGuard
+          assert settings.PUBLISH_MODE == "graph"
+          assert settings.BROWSER_AUTOMATION_ENABLED is False
+          db = get_db()
+          n = get_nurture_engine().ensure_seed_templates()
+          assert db.count_global_templates() >= 1
+          print("CI smoke OK", settings.APP_VERSION, "seed", n)
+          PY

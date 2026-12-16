@@ -1,0 +1,6 @@
+# Danh sách nhóm cho warm-engage — mỗi dòng 1 nhóm (slug, ID số, hoặc URL đầy đủ).
+# Dòng bắt đầu bằng # là ghi chú, bị bỏ qua.
+# Ví dụ:
+# 202980651018576
+# congtyvietnam
+# https://www.facebook.com/groups/771779662967885

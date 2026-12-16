@@ -1,0 +1,14 @@
+[theme]
+primaryColor = "#1877F2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F2F5"
+textColor = "#1C1E21"
+font = "sans serif"
+
+[server]
+headless = true
+# Keep XSRF on; do not disable CORS (incompatible with XSRF)
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false

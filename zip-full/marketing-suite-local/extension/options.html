@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marketing Suite Companion — Cài đặt</title>
+    <style>
+      :root { --bg:#0b0d12; --card:#161a24; --border:#262c3b; --text:#e6e8ef; --muted:#8b93a7; --accent:#10b981; --ok:#22c55e; --err:#ef4444; --mono:ui-monospace,Menlo,monospace; }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 30px 20px 60px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      h3 { margin: 0 0 10px; font-size: 14.5px; }
+      p.lead { color: var(--muted); margin: 0 0 20px; }
+      .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+      label.field { display:block; margin-bottom: 12px; }
+      label.field > span { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
+      input, textarea, select { width:100%; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; }
+      textarea { min-height: 76px; font-family: var(--mono); font-size: 12.5px; }
+      input:focus, textarea:focus, select:focus { outline:2px solid rgba(16,185,129,.4); border-color:var(--accent); }
+      button { font:inherit; cursor:pointer; color:#052e16; font-weight:600; background:var(--accent); border:1px solid var(--accent); border-radius:8px; padding:8px 14px; }
+      button.ghost { background:transparent; color:var(--muted); border-color:var(--border); font-weight:500; }
+      button.ghost:hover { color:var(--text); }
+      .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+      .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .chk { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text); cursor:pointer; }
+      .chk input { width:auto; }
+      .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+      .status { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; }
+      .status.ok { color: #86efac; }
+      .status.err { color: #fca5a5; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+      td:first-child { color: var(--muted); width: 140px; }
+      code { font-family: var(--mono); background: #12151d; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Marketing Suite Companion — Cài đặt</h1>
+      <p class="lead">Extension kết nối trực tiếp tới Marketing Suite Panel chạy cục bộ trên máy bạn (mặc định <code>127.0.0.1:3462</code>).</p>
+
+      <div class="card">
+        <h3>1. Kết nối Marketing Suite Panel</h3>
+        <label class="field">
+          <span>Địa chỉ Marketing Suite</span>
+          <input id="server-url" placeholder="http://127.0.0.1:3462" />
+        </label>
+        <label class="field">
+          <span>Panel Token (bấm "Copy Token cho Extension" trong tab Cào Facebook → Extension Săn Khách)</span>
+          <div class="row">
+            <input id="panel-token" type="password" placeholder="Dán token từ .token hoặc từ giao diện Marketing Suite" style="flex:1" />
+            <button type="button" class="ghost" id="btn-toggle-tok">Hiện</button>
+          </div>
+          <div class="hint">Token chỉ gửi qua header <code>x-panel-token</code> tới máy cục bộ (<code>127.0.0.1</code>).</div>
+        </label>
+        <div class="row">
+          <button id="btn-save">💾 Lưu kết nối</button>
+          <button class="ghost" id="btn-test">🔌 Kiểm tra kết nối</button>
+          <button class="ghost" id="btn-open">◧ Mở Marketing Suite</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Săn khách tự động định kỳ (Auto-Scan)</h3>
+        <div class="row" style="margin-bottom:10px">
+          <label class="chk"><input type="checkbox" id="as-enabled" /> Bật quét tự động khi có tab Facebook đang mở</label>
+          <label class="chk"><input type="checkbox" id="as-phone" /> Chỉ giữ bài có SĐT</label>
+        </div>
+        <label class="field">
+          <span>Danh sách ID nhóm (mỗi dòng 1 ID hoặc cách nhau dấu phẩy)</span>
+          <textarea id="as-groups" placeholder="889225739554684&#10;293243112049270"></textarea>
+        </label>
+        <div class="grid2">
+          <label class="field">
+            <span>Từ khoá lọc (phẩy, để trống = lấy hết)</span>
+            <input id="as-keywords" placeholder="cần làm web, báo giá, đặt vé" />
+          </label>
+          <label class="field">
+            <span>Bộ lọc Marketing Suite</span>
+            <select id="as-filter">
+              <option value="none">Mặc định</option>
+              <option value="heysoft">HeySoft (Web/App/ERP)</option>
+              <option value="heybay">HeyBay (B2B Du lịch/Âu)</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            <span>Chu kỳ quét (phút, tối thiểu 15)</span>
+            <input id="as-every" type="number" min="15" max="720" value="30" />
+          </label>
+          <label class="field">
+            <span>Số bài tối đa / nhóm / lượt</span>
+            <input id="as-max" type="number" min="5" max="100" value="30" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="btn-save-as">💾 Lưu lịch Auto-Scan</button>
+          <button class="ghost" id="btn-run-as">▶ Chạy thử 1 vòng ngay</button>
+        </div>
+        <div class="status" id="as-status"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. Hạn mức an toàn trong ngày</h3>
+        <div id="caps-box" class="hint">Đang tải…</div>
+        <div class="row" style="margin-top:10px">
+          <button class="ghost" id="btn-reset-caps">↺ Reset bộ đếm hôm nay</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Cookie bắt buộc &amp; Quyền riêng tư</h3>
+        <table>
+          <tr><td>Facebook</td><td><code>c_user</code>, <code>xs</code> — domain <code>.facebook.com</code></td></tr>
+          <tr><td>TikTok</td><td><code>sessionid</code> — domain <code>.tiktok.com</code></td></tr>
+          <tr><td>Zalo</td><td><code>zpsid</code> — domain <code>.zalo.me</code></td></tr>
+        </table>
+        <p class="hint">Dữ liệu chỉ gửi tới <code>127.0.0.1</code> / <code>localhost</code>. Không telemetry, không server ngoài. Phiên đồng bộ lưu tại <code>data/extension/sessions.json</code> quyền 600.</p>
+      </div>
+    </div>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

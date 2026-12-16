@@ -1,0 +1,20 @@
+# Kho comment mẫu cho warm-engage — mỗi dòng 1 mẫu, hỗ trợ spintax {a|b|c}.
+# NGUYÊN TẮC: comment phản ứng tự nhiên với nội dung bài viết.
+# KHÔNG giả làm khách hàng, KHÔNG khen sản phẩm/dịch vụ cụ thể khi chưa dùng,
+# KHÔNG chèn quảng cáo hay chào bán dịch vụ, KHÔNG để số điện thoại/link.
+# Ông tự sửa/thêm/bớt cho hợp giọng của acc trước khi chạy.
+{Bài viết hay quá|Chia sẻ hữu ích quá|Nội dung chất lượng quá} {ạ|cả nhà ạ|nha}
+{Cảm ơn bạn đã chia sẻ|Cảm ơn tác giả đã chia sẻ} {nha|nhé ạ}
+{Đúng cái mình đang cần tìm hiểu|Đang thắc mắc đúng phần này} luôn, {cảm ơn bạn|cảm ơn cả nhà} đã chia sẻ
+{Lưu lại để đọc kỹ|Đánh dấu bài này để xem lại} {thôi|nè cả nhà}
+{Thông tin rất thực tế|Góc nhìn này hay nè|Phần này viết dễ hiểu quá} {ạ|nha}
+{Cho mình hỏi thêm một chút|Mình thắc mắc thêm xíu} về phần này được không {ạ|nhỉ}?
+{Có ai đã thử cách này chưa|Nhà mình có ai áp dụng rồi không} {ạ|nhỉ}, cho {mình|em} xin thêm kinh nghiệm với
+{Đọc xong vỡ ra nhiều thứ|Nghe hợp lý ghê|Thấy tâm đắc phần này} {ạ|luôn}
+{Hóng phần tiếp theo của bạn|Chờ bài chia sẻ tiếp theo} {nha|nhé}
+{Cả nhà cho mình hỏi|Cho em hỏi cả nhà} thêm về vấn đề này với {ạ|nha}
+{Rất đáng đọc|Bài này nên ghim lên đầu nhóm} {luôn ạ|đó cả nhà}
+{Cảm ơn admin đã duyệt bài|Cảm ơn nhóm mình} toàn bài hay {thôi|không}
+{Mình cũng đang gặp trường hợp giống vậy|Hoàn cảnh của mình cũng tương tự} luôn {nè|ạ}
+{Chia sẻ rất chi tiết|Viết kỹ quá} {ạ|, cảm ơn bạn nhiều}
+{Ủng hộ tinh thần chia sẻ của bạn|Thích những bài chia sẻ thật như này} {ạ|nha}
