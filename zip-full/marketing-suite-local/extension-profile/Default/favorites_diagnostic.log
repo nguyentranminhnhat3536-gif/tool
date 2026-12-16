@@ -1,0 +1,21 @@
+2026-12-03 03:50:13.802: [INFO] CurrentProfilePath: C:\TOOL\marketing-suite-local\extension-profile\Default
+2026-12-03 03:50:13.802: [INFO] Profiles total count: 1
+2026-12-03 03:50:13.802: [INFO] Profile: name=Profile 1 path=C:\TOOL\marketing-suite-local\extension-profile\Default lastActive=null
+2026-12-03 03:50:13.802: [INFO] LastUsedProfileDir: C:\TOOL\marketing-suite-local\extension-profile\Default
+2026-12-03 03:50:13.802: [INFO] VisibilityChanged: 0
+2026-12-03 03:50:13.856: [INFO] OnDoneLoading sync enabled: 0
+2026-12-03 03:50:13.856: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-03 03:50:13.856: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-03 03:50:13.856: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-03 03:50:13.948: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-11 01:02:49.643: [INFO] CurrentProfilePath: C:\TOOL\marketing-suite-local\extension-profile\Default
+2026-12-11 01:02:49.643: [INFO] Profiles total count: 1
+2026-12-11 01:02:49.643: [INFO] Profile: name=Profile 1 path=C:\TOOL\marketing-suite-local\extension-profile\Default lastActive=null
+2026-12-11 01:02:49.643: [INFO] LastUsedProfileDir: C:\TOOL\marketing-suite-local\extension-profile\Default
+2026-12-11 01:02:49.643: [INFO] VisibilityChanged: 0
+2026-12-11 01:02:49.721: [INFO] OnDoneLoading sync enabled: 0
+2026-12-11 01:02:49.721: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-11 01:02:49.721: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-11 01:02:49.721: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-11 01:02:49.724: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-11 01:02:59.051: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

@@ -1,0 +1,6 @@
+2026/12/11-08:02:52.107 3bd0 Reusing MANIFEST C:\TOOL\marketing-suite-local\extension-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/11-08:02:52.108 3bd0 Recovering log #4
+2026/12/11-08:02:52.109 3bd0 Reusing old log C:\TOOL\marketing-suite-local\extension-profile\Default\EdgeCoupons/coupons_data.db/000004.log 
+2026/12/11-08:02:52.430 6978 Level-0 table #8: started
+2026/12/11-08:02:52.435 6978 Level-0 table #8: 683376 bytes OK
+2026/12/11-08:02:52.439 6978 Delete type=0 #4

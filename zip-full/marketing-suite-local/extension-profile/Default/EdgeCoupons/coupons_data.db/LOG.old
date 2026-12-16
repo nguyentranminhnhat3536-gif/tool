@@ -1,0 +1,5 @@
+2026/12/03-10:50:16.144 6b30 Creating DB C:\TOOL\marketing-suite-local\extension-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/12/03-10:50:16.167 6b30 Reusing MANIFEST C:\TOOL\marketing-suite-local\extension-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/03-10:50:16.417 7490 Level-0 table #5: started
+2026/12/03-10:50:16.421 7490 Level-0 table #5: 683273 bytes OK
+2026/12/03-10:50:16.428 7490 Delete type=0 #3
