@@ -1,0 +1,9 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"arm_upload","file":"/home/ethan/fb-uploads/cafe-sai-gon.jpg"},
+ {"action":"click","fx":0.845,"fy":0.075,"after":2500},
+ {"action":"click","fx":0.719,"fy":0.172,"after":9000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-c4.png"},
+ {"action":"click","fx":0.922,"fy":0.103,"after":9000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-c5.png"}
+]

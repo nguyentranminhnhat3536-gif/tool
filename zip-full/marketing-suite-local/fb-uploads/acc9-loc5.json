@@ -1,0 +1,5 @@
+[
+ {"action":"click","fx":0.016,"fy":0.04,"after":2000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":5000},
+ {"action":"eval","code":"location.href","file":"/home/ethan/fb-uploads/acc9-url.json"}
+]

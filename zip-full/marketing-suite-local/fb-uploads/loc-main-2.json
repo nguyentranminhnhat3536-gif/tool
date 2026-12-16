@@ -1,0 +1,3 @@
+[
+ {"action":"eval","code":"(() => { const e=[...document.querySelectorAll('[role=\"button\"]')].find(x=>(x.textContent||'').includes('Tỉnh/thành phố')); if(!e) return 'nf'; const r=e.getBoundingClientRect(); return {cx: Math.round(r.x+r.width/2), cy: Math.round(r.y+r.height/2), iw: innerWidth, ih: innerHeight}; })()","file":"/home/ethan/fb-uploads/loc2-out.json"}
+]

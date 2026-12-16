@@ -1,0 +1,5 @@
+[
+ {"action":"insertText","text":"chuyên đi test tool AI cho team marketing, hay mới nói hay","after":2000},
+ {"action":"click","fx":0.395,"fy":0.63,"after":5000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-bio-done.png"}
+]

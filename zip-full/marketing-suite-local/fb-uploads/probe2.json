@@ -1,0 +1,5 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/profile.php?id=61596792179789&sk=about","wait":6000},
+ {"action":"eval","code":"({url: location.href, iw: innerWidth, ih: innerHeight, heads: [...document.querySelectorAll('h2,h3')].map(h=>h.innerText).filter(Boolean).slice(0,20)})","file":"/home/ethan/fb-uploads/probe2-out.json"},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-b9.png"}
+]

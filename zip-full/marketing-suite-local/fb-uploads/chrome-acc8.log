@@ -1,0 +1,11 @@
+
+DevTools listening on ws://127.0.0.1:9334/devtools/browser/117d330b-4f1c-4a0d-b573-a5d9cfd41dc0
+[1808006:1808021:1128/083920.717095:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.StartServiceByName: object_path= /org/freedesktop/DBus: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1808006:1808022:1128/083922.140405:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1808006:1808022:1128/083950.038229:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1808006:1808022:1128/084035.291680:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1808006:1808022:1128/084210.647915:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1808684:1808684:1128/084219.868118:ERROR:gpu_blocklist.cc(71)] Unable to get gpu adapter
+[1808006:1808022:1128/084526.516274:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1808006:1808022:1128/085254.403635:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+Killed

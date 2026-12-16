@@ -1,0 +1,11 @@
+[
+ {"action":"evalClickText","text":"Giới thiệu","after":4000},
+ {"action":"evalClickText","text":"Nơi từng sống","after":3000},
+ {"action":"evalClickText","text":"Thêm tỉnh/thành phố hiện tại","after":3000},
+ {"action":"insertText","text":"Hồ Chí Minh","after":3000},
+ {"action":"evalClickText","text":"Thành phố Hồ Chí Minh","after":2500},
+ {"action":"click","fx":0.852,"fy":0.603,"after":5000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"scroll","dy":500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-final3.png"}
+]

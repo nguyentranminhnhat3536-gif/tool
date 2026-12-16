@@ -1,0 +1,6 @@
+[
+ {"action":"jsclick","text":"Lưu","after":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-m5.png"},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-m6.png"}
+]

@@ -1,0 +1,6 @@
+[
+ {"action":"scroll","dy":-2000},
+ {"action":"eval","code":"location.href"},
+ {"action":"click","fx":0.374,"fy":0.471,"after":3000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-b5.png"}
+]

@@ -1,0 +1,6 @@
+[
+ {"action":"click","fx":0.023,"fy":0.04,"after":2500},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"scroll","dy":650},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-b6.png"}
+]

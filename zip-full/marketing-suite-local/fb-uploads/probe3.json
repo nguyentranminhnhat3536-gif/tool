@@ -1,0 +1,5 @@
+[
+ {"action":"scroll","dy":420},
+ {"action":"eval","code":"(() => { const els=[...document.querySelectorAll('div,span')].filter(e=>(e.textContent||'').trim()==='Giới thiệu về bạn'); if(!els.length) return 'not found'; const r=els[0].getBoundingClientRect(); return {x:r.x, y:r.y, w:r.width, h:r.height, iw: innerWidth, ih: innerHeight}; })()","file":"/home/ethan/fb-uploads/probe3-out.json"},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-b10.png"}
+]

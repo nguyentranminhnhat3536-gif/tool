@@ -1,0 +1,5 @@
+[
+ {"action":"jsclick","text":"Lưu thay đổi","after":6000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-c3.png"}
+]

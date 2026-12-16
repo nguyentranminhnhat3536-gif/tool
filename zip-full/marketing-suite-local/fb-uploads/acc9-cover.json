@@ -1,0 +1,10 @@
+[
+ {"action":"arm_upload","file":"/home/ethan/fb-uploads/cover-acc9-adad.png"},
+ {"action":"click","fx":0.843,"fy":0.173,"after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-covmenu.png"},
+ {"action":"clickText","text":"Tải ảnh lên","after":9000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-coveredit2.png"},
+ {"action":"click","fx":0.922,"fy":0.103,"after":9000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-cover-done.png"}
+]

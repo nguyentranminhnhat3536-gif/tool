@@ -1,0 +1,9 @@
+[
+ {"action":"arm_upload","file":"/home/ethan/fb-uploads/avatar-main-allinone-crawl.jpg"},
+ {"action":"click","fx":0.165,"fy":0.276,"after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-m1.png"},
+ {"action":"jsclick","text":"Chọn ảnh đại diện","after":3000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-m2.png"},
+ {"action":"jsclick","text":"Tải ảnh lên","after":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-m3.png"}
+]

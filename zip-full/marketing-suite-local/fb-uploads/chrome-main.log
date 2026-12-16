@@ -1,0 +1,5 @@
+
+DevTools listening on ws://127.0.0.1:9331/devtools/browser/10bcca26-0c1c-43f3-aa98-4d893a75513e
+[1786230:1786245:1128/080432.244899:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.StartServiceByName: object_path= /org/freedesktop/DBus: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1786263:1786263:1128/080449.461670:ERROR:gles2_cmd_decoder_passthrough.cc(1053)] [GroupMarkerNotSet(crbug.com/242999)!:A0202E00FC110000]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.
+[1787327:1787327:1128/080731.374240:ERROR:gpu_blocklist.cc(71)] Unable to get gpu adapter

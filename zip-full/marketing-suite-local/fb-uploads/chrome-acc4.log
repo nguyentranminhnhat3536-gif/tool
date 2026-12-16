@@ -1,0 +1,6 @@
+
+DevTools listening on ws://127.0.0.1:9333/devtools/browser/385cb771-9e2b-4d08-9209-3c7e55fd1404
+[1806336:1806351:1128/083547.040258:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.StartServiceByName: object_path= /org/freedesktop/DBus: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+[1806336:1806352:1128/083551.583894:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1806336:1806352:1128/083618.557881:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT
+[1806336:1806352:1128/083704.362123:ERROR:registration_request.cc(291)] Registration response error message: DEPRECATED_ENDPOINT

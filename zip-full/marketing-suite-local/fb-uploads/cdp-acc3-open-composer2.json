@@ -1,0 +1,1 @@
+[{"action":"click","after":3000,"fx":0.54,"fy":0.42},{"action":"shot","file":"/home/ethan/fb-uploads/shot-acc3-composer-open2.png"},{"action":"eval","code":"(document.body.innerText||'').slice(0,500)"}]

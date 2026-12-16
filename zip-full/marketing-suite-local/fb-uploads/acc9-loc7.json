@@ -1,0 +1,7 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"evalClickText","text":"Giới thiệu","after":4000},
+ {"action":"evalClickText","text":"Nơi từng sống","after":3000},
+ {"action":"evalClickText","text":"Thêm tỉnh/thành phố hiện tại","after":3000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-loc7.png"}
+]

@@ -1,0 +1,1 @@
+[{"action":"jsclick","after":3000,"text":"Tiếp"},{"action":"shot","file":"/home/ethan/fb-uploads/shot-acc3-after-tiep.png"},{"action":"eval","code":"(()=>{const ds=[...document.querySelectorAll('[role=\"dialog\"]')]; return ds.map(d=>d.innerText.slice(0,400)).join(' ||| ');})()"}]

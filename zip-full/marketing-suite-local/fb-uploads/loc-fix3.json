@@ -1,0 +1,11 @@
+[
+ {"action":"evalClickText","text":"Tỉnh/thành phố hoặc thị trấn hiện tại","after":3000},
+ {"action":"focusEval","code":"(() => { const inp=[...document.querySelectorAll('input')].find(i => (i.getAttribute('aria-label')||'').includes('Thành phố') || (i.placeholder||'').includes('Thành phố')); if(!inp) return 'no input'; inp.focus(); return 'focused: ' + (inp.getAttribute('aria-label')||inp.placeholder); })()"},
+ {"action":"insertText","text":"Hồ Chí Minh","after":3000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-lf3a.png"},
+ {"action":"evalClickText","text":"Thành phố Hồ Chí Minh","after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-lf3b.png"},
+ {"action":"evalClickText","text":"Lưu","after":5000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-lf3c.png"}
+]

@@ -1,0 +1,4 @@
+[
+ {"action":"clickText","text":"Thêm tỉnh/thành phố hiện tại","after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-locinput.png"}
+]

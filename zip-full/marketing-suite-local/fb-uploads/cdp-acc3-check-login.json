@@ -1,0 +1,1 @@
+[{"action":"goto","url":"https://www.facebook.com/me","wait":7000},{"action":"shot","file":"/home/ethan/fb-uploads/shot-acc3-me.png"},{"action":"eval","code":"document.title + ' || ' + (document.body.innerText||'').slice(0,400)"}]

@@ -1,0 +1,4 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/me","wait":7000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc3-verify.png"}
+]

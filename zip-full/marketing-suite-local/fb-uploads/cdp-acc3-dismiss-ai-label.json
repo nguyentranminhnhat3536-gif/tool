@@ -1,0 +1,1 @@
+[{"action":"jsclick","after":2000,"text":"Đã hiểu"},{"action":"shot","file":"/home/ethan/fb-uploads/shot-acc3-composer-text2.png"},{"action":"eval","code":"(()=>{const ds=[...document.querySelectorAll('[role=\"dialog\"]')]; return ds.map(d=>d.innerText.slice(0,500)).join(' ||| ');})()"}]

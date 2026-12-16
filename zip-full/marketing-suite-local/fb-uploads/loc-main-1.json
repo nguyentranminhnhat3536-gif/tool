@@ -1,0 +1,5 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/profile.php?id=61596792179789&sk=directory_personal_details","wait":6000},
+ {"action":"eval","code":"(() => { const out=[]; document.querySelectorAll('[role=\"button\"], a').forEach(e=>{ const t=(e.getAttribute('aria-label')||e.textContent||'').trim().slice(0,45); const r=e.getBoundingClientRect(); if(t && r.width>0 && r.x>420 && r.y>150) out.push({t, x:Math.round(r.x+r.width/2), y:Math.round(r.y+r.height/2)}); }); return out.slice(0,20); })()","file":"/home/ethan/fb-uploads/loc-out.json"},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-l1.png"}
+]

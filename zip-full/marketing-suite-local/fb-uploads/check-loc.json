@@ -1,0 +1,5 @@
+[
+ {"action":"gotoSk","sk":"directory_personal_details","wait":6000},
+ {"action":"eval","code":"(() => { const t=document.body.innerText; const i=t.indexOf('Vị trí'); return t.slice(i, i+120); })()","file":"/home/ethan/fb-uploads/checkloc-out.json"},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-checkloc.png"}
+]

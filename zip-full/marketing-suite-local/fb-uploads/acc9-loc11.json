@@ -1,0 +1,8 @@
+[
+ {"action":"click","fx":0.45,"fy":0.59,"after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-citysel.png"},
+ {"action":"click","fx":0.852,"fy":0.603,"after":5000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"scroll","dy":450},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc9-final4.png"}
+]

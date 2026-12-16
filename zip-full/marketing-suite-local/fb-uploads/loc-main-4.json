@@ -1,0 +1,5 @@
+[
+ {"action":"click","fx":0.585,"fy":0.565,"after":1000},
+ {"action":"insertText","text":"Hồ Chí Minh","after":3000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-l3.png"}
+]

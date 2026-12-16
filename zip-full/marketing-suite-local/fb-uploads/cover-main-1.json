@@ -1,0 +1,5 @@
+[
+ {"action":"arm_upload","file":"/home/ethan/fb-uploads/cafe-sai-gon.jpg"},
+ {"action":"click","fx":0.845,"fy":0.075,"after":2500},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-c1.png"}
+]

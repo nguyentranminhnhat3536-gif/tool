@@ -1,0 +1,3 @@
+[
+ {"action":"eval","code":"({url: location.href, hasText: document.body.innerText.includes('Giới thiệu về bạn'), hasTieuSu: document.body.innerText.includes('Tiểu sử'), scrollY: window.scrollY, bodyH: document.body.scrollHeight})","file":"/home/ethan/fb-uploads/probe-out.json"}
+]

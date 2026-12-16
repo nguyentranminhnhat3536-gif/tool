@@ -1,0 +1,11 @@
+[
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"arm_upload","file":"/home/ethan/fb-uploads/avatar-acc8-adasd.jpg"},
+ {"action":"click","fx":0.165,"fy":0.276,"after":2500},
+ {"action":"jsclick","text":"Chọn ảnh đại diện","after":3000},
+ {"action":"clickText","text":"Tải ảnh lên","after":8000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc8-crop3.png"},
+ {"action":"jsclick","text":"Lưu","after":7000},
+ {"action":"goto","url":"https://www.facebook.com/me","wait":6000},
+ {"action":"shot","file":"/home/ethan/fb-uploads/shot-acc8-avatar3.png"}
+]
