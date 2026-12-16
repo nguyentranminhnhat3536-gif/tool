@@ -1,0 +1,14 @@
+[Unit]
+Description=AI Pool Router (OpenAI-compatible, failover/cooldown)
+After=network.target
+[Service]
+Type=simple
+User=ethan
+WorkingDirectory=/home/ethan/ai-pool
+Environment=AI_POOL_FILE=/home/ethan/marketing-suite/data/ai-pool.json
+Environment=AI_POOL_PORT=18720
+ExecStart=/usr/bin/python3 /home/ethan/ai-pool/router.py
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+[project]
+name = "nuoi-kenh-facebook-pro"
+version = "3.0.0"
+description = "Compliance-first local Facebook Page nurture studio (Graph API + Streamlit)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nuôi Kênh Facebook Pro contributors" }]
+keywords = [
+  "facebook",
+  "graph-api",
+  "streamlit",
+  "page-management",
+  "content-calendar",
+  "marketing",
+]
+dependencies = [
+  "streamlit>=1.32.0",
+  "playwright>=1.42.0",
+  "pandas>=2.1.0",
+  "python-dateutil>=2.8.2",
+  "APScheduler>=3.10.4",
+  "Pillow>=10.0.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/hieutdbc/nuoi-kenh-facebook-pro"
+Repository = "https://github.com/hieutdbc/nuoi-kenh-facebook-pro"
+Issues = "https://github.com/hieutdbc/nuoi-kenh-facebook-pro/issues"
+Documentation = "https://github.com/hieutdbc/nuoi-kenh-facebook-pro#readme"
+
+[tool.setuptools]
+py-modules = []
