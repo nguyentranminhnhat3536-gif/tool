@@ -6,3 +6,6 @@ target/
 extension-profile/
 fb-uploads/
 *.cookies*
+token.txt
+*.pid
+starting.lock
