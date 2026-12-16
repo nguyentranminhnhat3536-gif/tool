@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ Bánh đà — Hệ thống Funnel Marketing 8 Agent</title>
+<style>
+  :root{
+    --bg:#faf7f2; --card:#fffdfa; --ink:#1b1815; --muted:#6b625a;
+    --line:#e3dbd0; --accent:#b4532a; --accent-soft:#f3e4da;
+    --teal:#2c6e63; --teal-soft:#dff0eb; --amber:#a97407; --amber-soft:#fbeed2;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#16130f; --card:#211d18; --ink:#f2ece4; --muted:#a89c8f;
+      --line:#3a332b; --accent:#e08356; --accent-soft:#3a251b;
+      --teal:#6fbfae; --teal-soft:#1b332e; --amber:#e0b055; --amber-soft:#332a17;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:48px 24px 80px}
+  header{text-align:center; margin-bottom:8px}
+  .eyebrow{
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); font-weight:700; margin-bottom:10px;
+  }
+  h1{font-size:clamp(28px,4.4vw,42px); line-height:1.18; margin:0 0 14px; letter-spacing:-.02em}
+  .lede{font-size:18px; color:var(--muted); max-width:640px; margin:0 auto 6px}
+  h2{
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+    font-weight:700; margin:0 0 18px; padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  section{margin-top:56px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px}
+  figure{margin:0}
+  svg{display:block; width:100%; height:auto}
+  .cap{font-size:14px; color:var(--muted); text-align:center; margin-top:14px}
+
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; position:relative}
+  .step .n{
+    width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px; font-size:17px}
+  .step p{margin:0; color:var(--muted); font-size:15px}
+  .step.warn{border-color:var(--accent)}
+  .step.warn .n{background:var(--amber)}
+
+  .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{width:100%; border-collapse:collapse; font-size:15px; min-width:560px}
+  th{
+    text-align:left; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted); font-weight:700; padding:0 14px 10px; border-bottom:1px solid var(--line);
+  }
+  td{padding:13px 14px; border-bottom:1px solid var(--line); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  code{
+    background:var(--accent-soft); color:var(--accent); padding:2px 7px;
+    border-radius:5px; font-family:"Cascadia Mono",Consolas,monospace; font-size:13.5px; white-space:nowrap;
+  }
+  .pill{
+    display:inline-block; background:var(--teal-soft); color:var(--teal);
+    padding:2px 9px; border-radius:20px; font-size:12.5px; font-weight:600;
+  }
+
+  .rounds{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+  .round{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; border-top:4px solid var(--line)}
+  .round.r1{border-top-color:#c9bfb2}
+  .round.r2{border-top-color:var(--amber)}
+  .round.r3{border-top-color:var(--teal)}
+  .round h3{margin:0 0 4px; font-size:18px}
+  .round .time{font-size:13px; color:var(--accent); font-weight:700; margin-bottom:12px}
+  .round dl{margin:0; font-size:14.5px}
+  .round dt{color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin-top:11px}
+  .round dd{margin:2px 0 0}
+
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:10px}
+  .fnode{
+    flex:1 1 150px; background:var(--card); border:1px solid var(--line);
+    border-radius:12px; padding:16px 14px; text-align:center;
+  }
+  .fnode .who{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:6px}
+  .fnode .what{font-size:14.5px; line-height:1.45}
+  .fnode .metric{font-size:12.5px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+  .fnode.key{border-color:var(--teal); background:var(--teal-soft)}
+  .arrow{display:flex; align-items:center; color:var(--muted); font-size:20px}
+  @media (max-width:640px){ .arrow{display:none} }
+
+  .note{
+    background:var(--amber-soft); border-left:4px solid var(--amber);
+    border-radius:0 10px 10px 0; padding:18px 22px; font-size:15.5px;
+  }
+  .note strong{color:var(--amber)}
+  footer{margin-top:64px; padding-top:22px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Hệ thống Funnel Marketing</div>
+  <h1>Bánh đà 8 Agent</h1>
+  <p class="lede">Tám lệnh, một trục tích luỹ. Mỗi vòng quay để lại kinh nghiệm làm vòng sau rẻ hơn và nhanh hơn.</p>
+</header>
+
+<section>
+  <div class="card">
+    <figure>
+      <svg viewBox="0 0 800 800" role="img" aria-label="Sơ đồ bánh đà tám agent quay quanh trục kho tài sản">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+          </marker>
+          <path id="arcseg" d="M 477.3 162.2 A 250 250 0 0 1 622.7 286.5"
+                fill="none" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ah)" opacity=".75"/>
+          <path id="spoke" d="M 400 212 L 400 284"
+                fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+        </defs>
+
+        <!-- vòng nền -->
+        <circle cx="400" cy="400" r="250" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+
+        <!-- mũi tên chiều quay -->
+        <use href="#arcseg"/>
+        <use href="#arcseg" transform="rotate(45 400 400)"/>
+        <use href="#arcseg" transform="rotate(90 400 400)"/>
+        <use href="#arcseg" transform="rotate(135 400 400)"/>
+        <use href="#arcseg" transform="rotate(180 400 400)"/>
+        <use href="#arcseg" transform="rotate(225 400 400)"/>
+        <use href="#arcseg" transform="rotate(270 400 400)"/>
+        <use href="#arcseg" transform="rotate(315 400 400)"/>
+
+        <!-- nan hoa: đọc kho / bơm kho -->
+        <use href="#spoke"/>
+        <use href="#spoke" transform="rotate(45 400 400)"/>
+        <use href="#spoke" transform="rotate(90 400 400)"/>
+        <use href="#spoke" transform="rotate(135 400 400)"/>
+        <use href="#spoke" transform="rotate(180 400 400)"/>
+        <use href="#spoke" transform="rotate(225 400 400)"/>
+        <use href="#spoke" transform="rotate(270 400 400)"/>
+        <use href="#spoke" transform="rotate(315 400 400)"/>
+
+        <!-- trục -->
+        <circle cx="400" cy="400" r="112" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2"/>
+        <text x="400" y="372" text-anchor="middle" font-size="13" font-weight="700"
+              letter-spacing="2.4" fill="var(--teal)">TRỤC BÁNH ĐÀ</text>
+        <text x="400" y="406" text-anchor="middle" font-size="30" font-weight="700" fill="var(--teal)">kho/</text>
+        <text x="400" y="432" text-anchor="middle" font-size="13" fill="var(--teal)">tài sản tích luỹ</text>
+        <text x="400" y="450" text-anchor="middle" font-size="13" fill="var(--teal)">qua mọi vòng quay</text>
+
+        <!-- 8 agent -->
+        <g font-family="inherit" text-anchor="middle">
+          <g>
+            <circle cx="400" cy="150" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="400" y="138" font-size="22" font-weight="700" fill="var(--accent)">①</text>
+            <text x="400" y="162" font-size="14" font-weight="700" fill="var(--ink)">/tukhoa</text>
+            <text x="400" y="180" font-size="11.5" fill="var(--muted)">Từ khoá</text>
+          </g>
+          <g>
+            <circle cx="577" cy="223" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="577" y="211" font-size="22" font-weight="700" fill="var(--accent)">②</text>
+            <text x="577" y="235" font-size="14" font-weight="700" fill="var(--ink)">/insight</text>
+            <text x="577" y="253" font-size="11.5" fill="var(--muted)">Khách hàng</text>
+          </g>
+          <g>
+            <circle cx="650" cy="400" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="650" y="388" font-size="22" font-weight="700" fill="var(--accent)">③</text>
+            <text x="650" y="412" font-size="14" font-weight="700" fill="var(--ink)">/doithu</text>
+            <text x="650" y="430" font-size="11.5" fill="var(--muted)">Đối thủ</text>
+          </g>
+          <g>
+            <circle cx="577" cy="577" r="62" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="577" y="565" font-size="22" font-weight="700" fill="#fff">④</text>
+            <text x="577" y="589" font-size="14" font-weight="700" fill="#fff">/usp</text>
+            <text x="577" y="607" font-size="11.5" fill="#fff" opacity=".85">Khác biệt</text>
+          </g>
+          <g>
+            <circle cx="400" cy="650" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="400" y="638" font-size="22" font-weight="700" fill="var(--accent)">⑤</text>
+            <text x="400" y="662" font-size="14" font-weight="700" fill="var(--ink)">/quatang</text>
+            <text x="400" y="680" font-size="11.5" fill="var(--muted)">Quà tặng</text>
+          </g>
+          <g>
+            <circle cx="223" cy="577" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="223" y="565" font-size="22" font-weight="700" fill="var(--accent)">⑥</text>
+            <text x="223" y="589" font-size="14" font-weight="700" fill="var(--ink)">/phanphoi</text>
+            <text x="223" y="607" font-size="11.5" fill="var(--muted)">Thu lead</text>
+          </g>
+          <g>
+            <circle cx="150" cy="400" r="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="150" y="388" font-size="22" font-weight="700" fill="var(--accent)">⑦</text>
+            <text x="150" y="412" font-size="14" font-weight="700" fill="var(--ink)">/traffic</text>
+            <text x="150" y="430" font-size="11.5" fill="var(--muted)">Kéo người</text>
+          </g>
+          <g>
+            <circle cx="223" cy="223" r="62" fill="var(--teal)" stroke="var(--teal)" stroke-width="2"/>
+            <text x="223" y="211" font-size="22" font-weight="700" fill="#fff">⑧</text>
+            <text x="223" y="235" font-size="14" font-weight="700" fill="#fff">/doluong</text>
+            <text x="223" y="253" font-size="11.5" fill="#fff" opacity=".85">Đo & sửa</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption class="cap">
+        Vòng ngoài là chiều quay ① → ⑧. Nét đứt là nan hoa — mọi agent đều <strong>đọc</strong> kho trước khi làm và <strong>bơm</strong> phát hiện mới vào kho sau khi xong.
+        ④ là trái tim, ⑧ là chỗ nạp năng lượng cho bánh đà.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Ba bước bắt buộc của mọi agent</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="n">1</div>
+      <h3>Đọc kho</h3>
+      <p>Mở các file liên quan trong <code>kho/</code> trước khi làm bất cứ việc gì. Đã có số thật thì không được đoán lại.</p>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <h3>Làm việc</h3>
+      <p>Thực thi phần chuyên môn, xuất tài liệu vào <code>du-an/{tên-dự-án}/</code> dưới dạng đọc được và dùng được ngay.</p>
+    </div>
+    <div class="step warn">
+      <div class="n">3</div>
+      <h3>Bơm vào kho</h3>
+      <p>Ghi phát hiện mới ngược vào <code>kho/</code>. <strong>Bỏ bước này là bánh đà đứng</strong> — vòng sau lại phải đoán từ đầu.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Trục bánh đà — tám file trong kho</h2>
+  <div class="card">
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>File</th><th>Chứa gì</th><th>Ai bơm</th><th>Ai đọc</th></tr></thead>
+        <tbody>
+          <tr><td><code>tu-khoa-da-kiem-chung.csv</code></td><td>Chi phí/lead thật và số lead thật của từng từ khoá</td><td>⑧</td><td>①</td></tr>
+          <tr><td><code>ngon-ngu-khach.md</code></td><td>Câu chữ khách dùng thật: comment, inbox, trả lời form</td><td>② ⑧</td><td>② ④ ⑥</td></tr>
+          <tr><td><code>doi-thu-theo-doi.csv</code></td><td>Đối thủ gặp trong thư viện quảng cáo, cập nhật mỗi vòng</td><td>③ ⑧</td><td>③</td></tr>
+          <tr><td><code>usp-da-kiem-chung.md</code></td><td>USP nào giữ được, USP nào kéo về sai người</td><td>④ ⑧</td><td>④</td></tr>
+          <tr><td><code>qua-tang/</code></td><td>Quà đã sản xuất, tái sử dụng cho chiến dịch sau</td><td>⑤</td><td>⑤</td></tr>
+          <tr><td><code>hook-thang.csv</code></td><td>Hook kèm tương tác và số lead trên 1000 reach</td><td>⑦ ⑧</td><td>① ⑦</td></tr>
+          <tr><td><code>creative-thang/</code></td><td>Bài và quảng cáo ra lead rẻ nhất</td><td>⑦ ⑧</td><td>⑦</td></tr>
+          <tr><td><code>benchmark-cua-minh.csv</code></td><td>Chỉ số thật của mình, thay dần benchmark ngành</td><td>⑧</td><td>⑥ ⑦ ⑧</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>⑧ không kết luận chung chung — bắn về đúng địa chỉ</h2>
+  <div class="card">
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Khi ⑧ thấy</th><th>Bắn về</th><th>Sửa cái gì</th></tr></thead>
+        <tbody>
+          <tr><td>Chi phí/lead theo từng từ khoá</td><td><code>/tukhoa</code></td><td>Bỏ từ khoá đắt, tăng ngân sách cho từ khoá rẻ</td></tr>
+          <tr><td>Comment · inbox · câu trả lời form</td><td><code>/insight</code></td><td>Nỗi đau mới, ngôn ngữ khách thật</td></tr>
+          <tr><td>Đối thủ xuất hiện khi mình chạy quảng cáo</td><td><code>/doithu</code></td><td>Cập nhật hồ sơ, tìm chỗ trống mới</td></tr>
+          <tr><td>Lead về sai người</td><td><code>/usp</code></td><td>Siết lại điểm khác biệt và câu hỏi lọc</td></tr>
+          <tr><td>Ít người đọc hết quà tặng</td><td><code>/quatang</code></td><td>Đổi định dạng hoặc rút ngắn quà</td></tr>
+          <tr><td>Ít người điền form · vào nhóm dưới 60%</td><td><code>/phanphoi</code></td><td>Sửa landing, thank-you, kịch bản tin nhắn</td></tr>
+          <tr><td>Chi phí/lead vượt trần · tương tác tụt</td><td><code>/traffic</code></td><td>Tắt nhóm quảng cáo, đổi hook, đổi hình ảnh</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Ba vòng quay — bánh đà nặng dần</h2>
+  <div class="rounds">
+    <div class="round r1">
+      <h3>Vòng 1 — Giả định</h3>
+      <div class="time">2–3 tuần</div>
+      <dl>
+        <dt>Dữ liệu</dt><dd>Mọi số là ước lượng</dd>
+        <dt>Mục tiêu</dt><dd>Có phễu chạy được và lô số thật đầu tiên</dd>
+        <dt>Kho sau vòng</dt><dd>Vừa tạo, còn mỏng</dd>
+      </dl>
+    </div>
+    <div class="round r2">
+      <h3>Vòng 2 — Hiệu chỉnh</h3>
+      <div class="time">1–2 tuần</div>
+      <dl>
+        <dt>Dữ liệu</dt><dd>Thay ước lượng bằng số thật</dd>
+        <dt>Mục tiêu</dt><dd>Hạ chi phí/lead, tăng tỷ lệ điền form, cắt cái kém</dd>
+        <dt>Kho sau vòng</dt><dd>Từ khoá, hook, hình ảnh đã được lọc</dd>
+      </dl>
+    </div>
+    <div class="round r3">
+      <h3>Vòng 3+ — Nhân bản</h3>
+      <div class="time">Vài ngày mỗi vòng</div>
+      <dl>
+        <dt>Dữ liệu</dt><dd>Đã có benchmark của chính mình</dd>
+        <dt>Mục tiêu</dt><dd>Nhân điểm khác biệt đã chứng minh sang nhóm khách mới</dd>
+        <dt>Kho sau vòng</dt><dd>Đủ dày để vòng mới gần như không phải đoán</dd>
+      </dl>
+    </div>
+  </div>
+  <p style="margin-top:18px" class="note">
+    <strong>Quy tắc vàng:</strong> từ vòng 2 trở đi, agent nào cũng phải mở kho trước khi làm.
+    Kho đã có dữ liệu thật mà agent vẫn đưa ra con số ước lượng — đó là lỗi, bánh đà bị trượt.
+  </p>
+</section>
+
+<section>
+  <h2>Người lạ thành lead — mỗi chỉ số sinh ra ở đâu</h2>
+  <div class="flow">
+    <div class="fnode">
+      <div class="who">⑦ /traffic</div>
+      <div class="what">Thấy bài viết hoặc quảng cáo</div>
+      <div class="metric">Reach · Like · Share · Comment</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="fnode">
+      <div class="who">⑦ /traffic</div>
+      <div class="what">Bấm vào hoặc bình luận từ khoá</div>
+      <div class="metric">Tỷ lệ bấm · Chi phí mỗi lượt bấm</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="fnode">
+      <div class="who">⑥ /phanphoi</div>
+      <div class="what">Tin nhắn · Landing page · Link nhóm</div>
+      <div class="metric">Tỷ lệ điền form</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="fnode key">
+      <div class="who">⭐ Mục tiêu</div>
+      <div class="what"><strong>Để lại thông tin — thành 1 LEAD</strong></div>
+      <div class="metric">Số lead · Chi phí mỗi lead</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="fnode">
+      <div class="who">⑤ + ⑥</div>
+      <div class="what">Nhận quà, vào nhóm kín, đọc email</div>
+      <div class="metric">% vào nhóm · Tỷ lệ mở email</div>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:16px">Toàn bộ số liệu trên chảy về ⑧ <code>/doluong</code> — nơi so với dự toán, chỉ ra chỗ rò rỉ, và bơm số thật vào kho.</p>
+</section>
+
+<footer>
+  Hệ thống Funnel Marketing · 8 Agent · Đợt 0 — chốt kế hoạch, 11/09/2026<br>
+  Chi tiết kỹ thuật: <code>KE-HOACH.md</code> · Hướng dẫn sử dụng: <code>HUONG-DAN-CHO-NGUOI-DUNG.md</code>
+</footer>
+
+</div>
+</body>
+</html>

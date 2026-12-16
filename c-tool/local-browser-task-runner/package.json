@@ -1,0 +1,37 @@
+{
+  "name": "local-browser-task-runner",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web npm:dev:api npm:dev:web",
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite --config client/vite.config.js",
+    "build": "vite build --config client/vite.config.js",
+    "start": "node server/index.js --serve",
+    "test": "node --test",
+    "test:e2e": "npm run build && node --test e2e/workflow.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "csv-parse": "7.0.3",
+    "csv-stringify": "6.9.0",
+    "express": "5.3.0",
+    "node-cron": "4.6.0",
+    "playwright": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "read-excel-file": "9.3.25",
+    "write-excel-file": "4.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "concurrently": "10.1.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.2"
+  }
+}

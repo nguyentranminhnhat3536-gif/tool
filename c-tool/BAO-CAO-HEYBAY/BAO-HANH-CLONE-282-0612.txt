@@ -1,0 +1,13 @@
+DANH SÁCH BẢO HÀNH 10/10 CLONE DÍNH QUÉT 282 LÔ REG NÓNG (06/12/2026)
+Mốc tạo nick trong cookie xs: 10:23 - 10:25 sáng 06/12/2026 (tự die 282 loạt sau ~35 phút, gồm 4 UID chưa mở trình duyệt lần nào):
+------------------------------------------------------------------------------
+01. 61597487210842 | Giờ reg (xs): 10:25:36 06/12/2026 | Die quét 282 lô reg nóng
+02. 61597104757700 | Giờ reg (xs): 10:23:03 06/12/2026 | Die quét 282 lô reg nóng
+03. 61597484361050 | Giờ reg (xs): 10:23:27 06/12/2026 | Die quét 282 lô reg nóng
+04. 61597084028412 | Giờ reg (xs): 10:25:09 06/12/2026 | Die quét 282 lô reg nóng
+05. 61597057479529 | Giờ reg (xs): 10:25:36 06/12/2026 | Tự die 282 dù CHƯA MỞ TRÌNH DUYỆT LẦN NÀO
+06. 61596899596323 | Giờ reg (xs): 10:23:02 06/12/2026 | Tự die 282 dù CHƯA MỞ TRÌNH DUYỆT LẦN NÀO
+07. 61597149455442 | Giờ reg (xs): 10:23:27 06/12/2026 | Tự die 282 dù CHƯA MỞ TRÌNH DUYỆT LẦN NÀO
+08. 61597143245896 | Giờ reg (xs): 10:25:09 06/12/2026 | Die quét 282 lô reg nóng
+09. 61596913815767 | Giờ reg (xs): 10:25:37 06/12/2026 | Tự die 282 dù CHƯA MỞ TRÌNH DUYỆT LẦN NÀO
+10. 61596980292921 | Giờ reg (xs): 10:23:02 06/12/2026 | Die quét 282 lô reg nóng

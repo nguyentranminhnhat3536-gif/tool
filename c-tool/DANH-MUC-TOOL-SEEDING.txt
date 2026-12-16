@@ -1,0 +1,75 @@
+DANH MỤC CÔNG CỤ SEEDING TRÊN MÁY
+
+12 mục liên quan đến seeding và 4 ứng dụng hỗ trợ. Đường dẫn được xác minh qua thư mục, manifest, README hoặc thông tin cài đặt Windows. Các bản cùng tên được ghi chung một mục.
+
+CÔNG CỤ VÀ MÔ-ĐUN LIÊN QUAN
+
+01. Fanpage & Group Marketing Safe
+    Tiện ích Chrome cho công việc với fanpage và nhóm Facebook.
+    C:\TOOL\fanpage-seeding-ext
+
+02. Tương tác bài đăng Facebook
+    Tiện ích Chrome mở giao diện thao tác trên bài đăng đã chọn.
+    C:\TOOL\tuong-tac-bai-dang
+
+03. Nuôi Kênh Facebook Pro
+    Ứng dụng quản lý nội dung và hoạt động của fanpage. Có hai bản dự án.
+    C:\TOOL\nuoi-kenh-facebook-pro
+    C:\TOOL\marketing-suite-local\nuoi-fanpage
+
+04. Marketing Suite
+    Bộ công cụ marketing local chứa các mô-đun theo dõi, nội dung và quản lý công việc.
+    C:\TOOL\marketing-suite-local
+
+05. Marketing Suite Companion
+    Tiện ích Chrome đi kèm Marketing Suite.
+    C:\TOOL\marketing-suite-local\extension
+
+06. Seed Poster
+    Mô-đun quản lý công việc đăng nội dung seeding trong Marketing Suite.
+    C:\TOOL\marketing-suite-local\src\seed-poster-src
+
+07. Warm Engage
+    Mô-đun công việc tương tác Facebook trong Marketing Suite.
+    C:\TOOL\marketing-suite-local\src\warm-engage-src
+
+08. HeyBay Seeding Tracker
+    Mô-đun theo dõi tiến độ seeding. Cùng thư mục có các mô-đun ghi nhận và đối soát kết quả bình luận.
+    C:\TOOL\marketing-suite-local\marketing-suite
+
+09. Smart Commenter
+    Mô-đun hỗ trợ soạn nội dung bình luận.
+    C:\TOOL\marketing-suite-local\marketing-suite
+
+10. Seeding Script Generator
+    Mô-đun soạn mẫu kịch bản seeding.
+    C:\TOOL\marketing-suite-local\marketing-suite
+
+11. Fanpage Post Watcher
+    Mô-đun theo dõi bài đăng fanpage.
+    C:\TOOL\marketing-suite-local\marketing-suite
+
+12. GREENPOWER_SEEDING (facebook-claude-agent)
+    Dự án Python liên quan đến quy trình làm việc trên Facebook.
+    C:\Users\PC\Downloads\GREENPOWER_SEEDING\GREENPOWER_SEEDING
+    Tệp lưu trữ cùng tên trong Downloads
+    C:\Users\PC\Downloads\GREENPOWER_SEEDING.rar
+
+ỨNG DỤNG HỖ TRỢ
+
+- Local Browser Task Runner — quản lý profile Chromium và chạy kiểm thử trên trang QA cục bộ.
+  C:\TOOL\local-browser-task-runner
+
+- Acc Manager PC — quản lý hồ sơ tài khoản nội bộ. Có hai vị trí dự án.
+  C:\Users\PC\AccManager
+  C:\TOOL\marketing-suite-local\marketing-suite\acc-manager
+
+- GenLogin — trình quản lý profile trình duyệt, đã xác minh thư mục cài đặt.
+  C:\Users\PC\AppData\Local\Programs\GenLogin
+
+- MKT Client — ứng dụng được Windows nhận diện theo tên sản phẩm.
+  C:\Program Files\MKT Client
+
+PHẠM VI RÀ SOÁT
+
+Đã kiểm tra C:\TOOL, C:\SEEDING, Desktop, Documents, Downloads, OneDrive và tên thư mục ứng dụng cài đặt trên Windows. Thư mục C:\SEEDING đang trống. Tệp lưu trữ và lối tắt của sản phẩm đã nhận diện được ghi cùng mục tương ứng.

@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "exportedAt": "2026-12-11T05:11:37.617Z",
+  "settings": {
+    "mode": "semi_auto",
+    "requirePageProfile": true,
+    "enableSelfCheck30m": true,
+    "allowPhoneInComment": false,
+    "showFloatingDock": true,
+    "aiProvider": "spintax",
+    "minPostComments": 3,
+    "maxPerDay": 10,
+    "maxPerHour": 3,
+    "maxPostPerDay": 3,
+    "maxSharePerDay": 5,
+    "maxBumpPerDay": 5,
+    "minGapSecs": 60,
+    "maxGapSecs": 180,
+    "activeStartHour": 8,
+    "activeEndHour": 21,
+    "activeEndMin": 30,
+    "protectedPageKeywords": [
+      "green power",
+      "heybay",
+      "tổng đại lý vé máy bay heybay",
+      "heysoft"
+    ],
+    "includeKeywords": [
+      "săn vé",
+      "vé máy bay",
+      "vé rẻ",
+      "combo du lịch",
+      "đặt vé",
+      "đổi vé",
+      "hoàn vé",
+      "vé khứ hồi",
+      "lịch bay",
+      "bay tết",
+      "bay lễ",
+      "du lịch tự túc",
+      "khách sạn",
+      "công tác",
+      "hoá đơn VAT",
+      "tuyến bay"
+    ],
+    "excludeKeywords": [
+      "tuyển dụng",
+      "việc làm",
+      "cho thuê nhà",
+      "bất động sản",
+      "lô đề",
+      "vay tiền",
+      "mua bán điện thoại",
+      "phần mềm",
+      "ERP"
+    ],
+    "pagePersona": "HEYBAY — đại lý vé máy bay & combo du lịch thông minh, tôn chỉ \"Săn vé bay giá tốt nhất – dịch vụ tận tâm 24/7\". Giọng điệu như một bạn chuyên săn vé nhiệt tình, thân thiện, nhanh nhẹn: cho mẹo thật và deal thật, không nói quá. Thế mạnh: bot AI cảnh báo vé rẻ theo thời gian thực; hỗ trợ check-in, chọn chỗ đẹp, đổi/hoàn vé cấp tốc 24/7; combo vé + khách sạn tiết kiệm tới 30%; xuất hoá đơn VAT cho khách công tác. Xưng \"bên mình\", gọi khách là \"anh chị/cả nhà\".",
+    "spintaxTemplates": [
+      "{Mẹo nhỏ cho cả nhà|Kinh nghiệm săn vé nè|Chia sẻ thật lòng}: {canh vé khung 1–4h sáng hay rẻ hơn|đặt trước 1–2 tháng giá mềm hơn nhiều|tránh bay sát ngày lễ sẽ đỡ đắt}.",
+      "{Hồi mình bay tuyến này|Chuyến vừa rồi mình đi|Đợt trước nhà mình} {cũng canh được giá khá ổn|săn mãi mới ra vé rẻ|đặt combo vé + khách sạn lời hẳn}{.|!}",
+      "{Công nhận|Đúng thật|Chuẩn luôn} {mùa cao điểm vé tăng chóng mặt|đổi hoàn vé qua app mệt thật|canh vé rẻ cũng cần mẹo}{.|, cả nhà nhỉ.}",
+      "{Hóng lịch bay giá tốt tuyến này với|Ai có deal tuyến này cho mình xin với|Lưu bài canh vé dần}{!|.}",
+      "{Cảm ơn chủ thớt chia sẻ|Thông tin hữu ích ghê|Bài hay nè}. {Đang cần đúng tuyến này luôn|Để dành cho chuyến sắp tới|Lưu lại ngẫm dần}.",
+      "{Tuyến này bên mình canh giúp được nha|Cần vé hay combo tuyến này cứ nhắn mình} — {bên mình có cảnh báo vé rẻ realtime|hỗ trợ đổi/hoàn & check-in 24/7} nhé."
+    ],
+    "shareCaptionTemplates": [
+      "{Chia sẻ cả nhà mẹo hay|Bài này hữu ích cho ai hay bay|Lưu lại canh vé dần} — {kinh nghiệm săn vé & combo du lịch|mẹo bay rẻ mùa cao điểm}. {HEYBAY|Săn vé giá tốt – tận tâm 24/7.}"
+    ],
+    "bumpTemplates": [
+      "{Up cho ai đang canh vé nha|Đẩy lại cho cả nhà sắp đi chơi|Lên cho ai cần vé tuyến này}{!|.} {Cần canh giá tốt cứ nhắn|Inbox tuyến bay để bên mình báo giá nhé}."
+    ]
+  }
+}

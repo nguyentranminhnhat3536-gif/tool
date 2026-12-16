@@ -1,0 +1,98 @@
+<!-- Mẫu ebook — dựng HTML rồi chạy: node scripts/html-to-pdf.js <file.html>
+     Lề trang do script đặt (A4, trên/dưới 20mm, trái/phải 18mm), không đặt lại ở đây.
+     Thay mọi chỗ {{...}} bằng nội dung thật. -->
+<title>{{Tên ebook}}</title>
+<style>
+  :root { --muc: #1a1a1a; --nhat: #666; --nhan: #c8102e; --nen: #f4f4f4; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--muc);
+    line-height: 1.65;
+    font-size: 11.5pt;
+  }
+
+  /* Mỗi phần bắt đầu trang mới */
+  .trang { page-break-before: always; }
+  .trang:first-of-type { page-break-before: avoid; }
+
+  /* Không để tiêu đề rớt lại một mình cuối trang */
+  h1, h2, h3 { page-break-after: avoid; line-height: 1.3; }
+  h2 { font-size: 17pt; margin: 0 0 4px; }
+  h3 { font-size: 13pt; margin: 22px 0 6px; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* Trang bìa */
+  .bia { text-align: center; padding-top: 28%; }
+  .bia h1 { font-size: 27pt; margin: 0 0 14px; line-height: 1.25; }
+  .bia .hua { font-size: 13pt; color: var(--nhat); max-width: 85%; margin: 0 auto; }
+  .bia .tac-gia { margin-top: 44px; font-size: 11pt; color: var(--nhat); }
+
+  /* Mục lục */
+  .muc-luc ol { padding-left: 20px; }
+  .muc-luc li { margin: 7px 0; }
+
+  /* Số chương nhỏ phía trên tiêu đề */
+  .so-chuong {
+    font-size: 9.5pt; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--nhan); margin-bottom: 6px;
+  }
+
+  /* Khối nhấn — ví dụ thật, câu khách nói, số liệu */
+  .khoi {
+    background: var(--nen); border-left: 3px solid var(--nhan);
+    padding: 12px 16px; margin: 18px 0; page-break-inside: avoid;
+  }
+  .khoi .nhan-khoi { font-size: 9.5pt; text-transform: uppercase; color: var(--nhat); margin-bottom: 5px; }
+
+  /* Khối CTA cuối ebook */
+  .cta {
+    border: 2px solid var(--nhan); padding: 20px; margin-top: 30px;
+    text-align: center; page-break-inside: avoid;
+  }
+  .cta h3 { margin-top: 0; }
+</style>
+
+<!-- ─────────────── TRANG BÌA ─────────────── -->
+<section class="trang bia">
+  <h1>{{Tên ebook}}</h1>
+  <p class="hua">{{Lời hứa — một câu, đúng thứ bước 3 đã chốt}}</p>
+  <p class="tac-gia">{{Tên người viết}}</p>
+</section>
+
+<!-- ─────────────── MỤC LỤC ─────────────── -->
+<section class="trang muc-luc">
+  <h2>Nội dung</h2>
+  <ol>
+    <li>{{Tên chương 1}}</li>
+    <li>{{Tên chương 2}}</li>
+    <li>{{Tên chương 3}}</li>
+  </ol>
+</section>
+
+<!-- ─────────────── CHƯƠNG ───────────────
+     Nhân bản khối này cho mỗi chương. Số chương theo bảng kiểm kê bước 2. -->
+<section class="trang">
+  <p class="so-chuong">Chương 1</p>
+  <h2>{{Tên chương 1}}</h2>
+
+  <p>{{Mở chương — nói thẳng vào tình huống khách đang gặp}}</p>
+
+  <h3>{{Tiểu mục}}</h3>
+  <p>{{Nội dung}}</p>
+
+  <div class="khoi">
+    <p class="nhan-khoi">Ví dụ thật</p>
+    <p>{{Ca thật, số liệu, hoặc câu khách nói nguyên văn từ kho}}</p>
+  </div>
+
+  <p>{{Chốt chương — khách làm được gì ngay sau khi đọc xong}}</p>
+</section>
+
+<!-- ─────────────── CTA CUỐI ─────────────── -->
+<section class="trang">
+  <div class="cta">
+    <h3>{{Bước tiếp theo}}</h3>
+    <p>{{CTA viết theo HÀNH ĐỘNG, không gọi tên nền tảng — ⑥ chốt nền tảng sau}}</p>
+  </div>
+</section>

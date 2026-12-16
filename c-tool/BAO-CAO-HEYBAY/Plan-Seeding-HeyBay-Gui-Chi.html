@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kế hoạch Triển khai Seeding Toàn diện — HEYBAY (30 Ngày Đầu)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --brand: #059669;
+    --brand-dark: #065f46;
+    --brand-soft: #ecfdf5;
+    --accent: #0284c7;
+    --accent-soft: #f0f9ff;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 18px 56px;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.55;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .toolbar {
+    display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 14px;
+  }
+  .btn {
+    border: 0; background: var(--brand); color: #fff; font-weight: 600;
+    padding: 9px 16px; border-radius: 8px; cursor: pointer; font-size: 13.5px;
+  }
+  .btn:hover { background: var(--brand-dark); }
+  .hero {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #0284c7 100%);
+    color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 20px;
+    box-shadow: 0 10px 28px rgba(5, 150, 105, 0.16);
+  }
+  .hero .tag {
+    display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 14.5px; opacity: 0.94; max-width: 820px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 21px; font-weight: 800; color: var(--brand-dark); margin: 4px 0 2px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; margin-bottom: 18px;
+  }
+  h2 {
+    margin: 0 0 12px; font-size: 17.5px; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 8px; background: var(--brand-soft);
+    color: var(--brand-dark); font-weight: 800; font-size: 13.5px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td {
+    border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top;
+  }
+  th { background: #f8fafc; font-weight: 700; color: #1e293b; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .b-ok { background: var(--brand-soft); color: var(--brand-dark); }
+  .b-info { background: var(--accent-soft); color: #0369a1; }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .note-box {
+    background: var(--brand-soft); border-left: 4px solid var(--brand);
+    padding: 12px 15px; border-radius: 8px; font-size: 13.5px; margin-top: 12px; color: #064e3b;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code {
+    background: #f1f5f9; padding: 1px 6px; border-radius: 5px; font-family: Consolas, monospace;
+    font-size: 12.5px; color: #0f172a;
+  }
+  .total-row td { background: #f0fdf4; font-weight: 700; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
+  @media (max-width: 780px) {
+    .kpis, .grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .card, .kpi { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">🖨️ In / Lưu PDF gửi Zalo cho Chị</button>
+  </div>
+
+  <div class="hero">
+    <div class="tag">KẾ HOẠCH SEEDING 30 NGÀY ĐẦU · ƯU TIÊN HEYBAY</div>
+    <h1>Kế Hoạch Triển Khai Seeding &amp; Săn Lead Tự Động — HEYBAY</h1>
+    <p>Tập trung xây dựng độ phủ dài hạn cho mảng trọng điểm <b>Vé máy bay B2C &amp; Đối tác B2B (Du học / XKLĐ / Du lịch)</b> bằng hệ thống tự động hóa đã cài đặt &amp; kiểm thử hoàn chỉnh trên PC — an toàn tài khoản tuyệt đối, đo lường hiệu quả minh bạch từng nhóm và tối ưu chi phí.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">HẠ TẦNG PC &amp; TOOL</div>
+      <div class="val">Đã sẵn sàng 100%</div>
+      <div class="sub">Auto Seeding · Nuôi acc · Cào B2B · AI 7 key · Video AI</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">TRẦN AN TOÀN CỨNG</div>
+      <div class="val">≤ 3 bài / ngày / acc</div>
+      <div class="sub">Giãn cách 3–6 phút · nghỉ ≥ 48h/nhóm · 0 spam</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">KẾT QUẢ TEST THỰC TẾ</div>
+      <div class="val">3/3 nhóm · 35 Lead</div>
+      <div class="sub">Auto-share 3/3 nhóm thành công + 17 SĐT B2B</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">CHI PHÍ KHỞI ĐỘNG</div>
+      <div class="val">0 đ phần mềm</div>
+      <div class="sub">Mở rộng 3–5 acc chỉ tốn ~300k–500k/tháng Proxy</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">1</span> Cách chạy &amp; Nơi triển khai (Theo đúng 4 hình thức Seeding)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%">Hình thức Seeding</th>
+          <th style="width:36%">Cách triển khai cho HeyBay</th>
+          <th style="width:26%">Làm ở đâu (Kênh &amp; Nhóm)</th>
+          <th style="width:19%">Trạng thái trên PC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Seeding trong hội nhóm Facebook</b><br><span class="badge b-ok">Hiệu quả dài hạn · Trụ cột #1</span></td>
+          <td>
+            <ul>
+              <li>Hệ thống tự quét <b>Graph API</b> Fanpage <b>Tổng Đại Lý Vé Máy Bay Heybay</b> (2.237 fans) mỗi 60 phút để lấy bài/Reel mới nhất (<b>không tự đăng rác lên Fanpage</b>).</li>
+              <li>AI viết lời dẫn <b>Spintax nhiều biến thể</b> → tự chia sẻ vào nhóm + tự gắn <b>First Comment</b> chứa Zalo Ms Tiền, link UTM &amp; mã <code>HB-NHOM</code>.</li>
+              <li>Kết hợp <b>cào thành viên</b> nhóm Du học/XKLĐ lọc đối tác B2B Hạng A/B/C có SĐT di động gửi Sale.</li>
+            </ul>
+          </td>
+          <td>
+            • <b>12 nhóm Du lịch / Săn vé</b> đã vào sẵn (Thái Lan, Hàn Quốc, Singapore, Trung Quốc, Quy Nhơn, Săn vé rẻ...) → mở rộng lên <b>25–30 nhóm</b>.<br>
+            • Các nhóm <b>Du học Đức/Hàn/Nhật &amp; XKLĐ</b> (đã test 1 nhóm thu <b>35 lead / 17 SĐT</b>).
+          </td>
+          <td><span class="badge b-ok">Đã chạy thật</span><br>Khóa cứng <b>≤ 3 bài/ngày/acc</b>. Đã gắn sẵn UTM + mã <code>HB-NHOM</code>.</td>
+        </tr>
+        <tr>
+          <td><b>2. Seeding bình luận</b><br><span class="badge b-info">Tạo thảo luận &amp; kéo inbox</span></td>
+          <td>
+            <ul>
+              <li>Tool nuôi nick tự lướt bảng tin + vào nhóm thả Like/Tim &amp; bình luận tự nhiên hằng ngày (đã nâng cấp tương thích giao diện FB mới 2026).</li>
+              <li>Khi thấy khách hỏi thật về vé/lịch bay/hành lý dưới bài nhóm hoặc bài Fanpage → trả lời hữu ích, tư vấn rõ ràng để kéo khách inbox.</li>
+            </ul>
+          </td>
+          <td>
+            • Bài hỏi đáp mới trong <b>25–30 nhóm</b> Du lịch / Du học / XKLĐ.<br>
+            • Phần bình luận dưới bài đăng &amp; bài chia sẻ của <b>Fanpage HeyBay</b>.
+          </td>
+          <td><span class="badge b-ok">Đã cấu hình</span><br>Lịch nuôi acc tự động <b>10:00</b> &amp; <b>15:00</b> hằng ngày.</td>
+        </tr>
+        <tr>
+          <td><b>3. Seeding đánh giá &amp; trải nghiệm thực tế</b><br><span class="badge b-info">Tăng uy tín chốt đơn</span></td>
+          <td>
+            <ul>
+              <li>Chia sẻ <b>hình ảnh &amp; phản hồi thật</b> từ khách/đoàn đã bay qua HeyBay (ảnh check-in, cảm ơn sau chuyến bay, case hỗ trợ đổi vé gấp — che kín thông tin cá nhân).</li>
+              <li>Đăng trên Fanpage HeyBay rồi phân phối lại vào các nhóm review du lịch để tạo niềm tin trước khi khách chuyển khoản.</li>
+            </ul>
+          </td>
+          <td>
+            • <b>Fanpage HeyBay</b>.<br>
+            • Nhóm <i>Review Du lịch tự túc</i>, <i>Hội săn vé</i>, <i>Cộng đồng Du học sinh</i>.
+          </td>
+          <td><span class="badge b-warn">Sẵn mẫu Spintax</span><br>Cần team CSKH gửi 5–10 ảnh/feedback thật để chạy ngay.</td>
+        </tr>
+        <tr>
+          <td><b>4. Seeding TikTok &amp; Video ngắn (Reels/Shorts)</b><br><span class="badge b-info">Mở rộng tệp khách mới</span></td>
+          <td>
+            <ul>
+              <li>Dựng video ngắn 30–60s theo 5 style HeyBay đã duyệt: <i>Tiểu phẩm tin nhắn săn vé · Đúng hay Sai hành lý · 3 mẹo săn vé · POV đặt vé · Lịch bay cao điểm</i>.</li>
+              <li>Đăng đồng bộ TikTok + FB Reels + Shorts; bài Reel mới lên Fanpage sẽ tự động được Graph API kéo đi chia sẻ tiếp vào nhóm FB.</li>
+            </ul>
+          </td>
+          <td>
+            • <b>TikTok HeyBay</b>.<br>
+            • <b>Facebook Reels</b> (Fanpage HeyBay).<br>
+            • <b>YouTube Shorts &amp; Zalo Video</b>.
+          </td>
+          <td><span class="badge b-ok">Sẵn bộ dựng Video AI</span><br>Sản xuất ngay trên PC, mục tiêu <b>3–5 video/tuần</b>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> Lộ trình triển khai 4 tuần cho HeyBay</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Giai đoạn</th>
+          <th style="width:52%">Đầu việc trọng tâm</th>
+          <th style="width:28%">Đầu ra cam kết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Tuần 1</b><br><span class="badge b-ok">Chạy ổn định (1 acc)</span></td>
+          <td>
+            • Chạy Auto Seeding đều đặn <b>13:00 hằng ngày</b> trên 12 nhóm sẵn có (<code>acc4</code>, 3 bài/ngày, đã gắn sẵn UTM + mã <code>HB-NHOM</code>).<br>
+            • Chuyển ngay file <b>35 lead B2B (17 SĐT)</b> đầu tiên cho Ms Tiền/Sale + cào thêm 3–5 nhóm Du học/XKLĐ.<br>
+            • Nhận ảnh/feedback thật từ CSKH để lên chuỗi bài Hình thức 3 &amp; dựng 2–3 video ngắn đầu tiên.
+          </td>
+          <td>
+            • <b>18–21 bài share</b> lọt nhóm (100% có ảnh chụp minh chứng).<br>
+            • <b>80–120 lead B2B</b> phân hạng A/B/C.<br>
+            • <b>2–3 video ngắn</b> Reels/TikTok.
+          </td>
+        </tr>
+        <tr>
+          <td><b>Tuần 2</b><br><span class="badge b-info">Mở rộng nhóm &amp; nuôi nick</span></td>
+          <td>
+            • Đánh giá 12 nhóm đầu tiên: loại bỏ nhóm duyệt chậm/không tương tác; dùng tool Tìm group vào thêm <b>15–18 nhóm</b> đúng tuyến bay mũi nhọn.<br>
+            • Đưa tài khoản <code>acc8</code> (đã sống khỏe trên PC) + đăng nhập lại <code>acc10</code> vào guồng nuôi tương tác và gắn Proxy IP riêng.
+          </td>
+          <td>
+            • <b>25–30 nhóm sạch</b> duyệt bài tốt.<br>
+            • Chuẩn bị xong <b>3 tài khoản</b> riêng cho HeyBay.<br>
+            • <b>3–5 video ngắn/tuần</b>.
+          </td>
+        </tr>
+        <tr>
+          <td><b>Tuần 3–4</b><br><span class="badge b-info">Tăng tốc 3 acc song song</span></td>
+          <td>
+            • Chạy song song <b>3 acc × 3 bài/ngày = 9 bài/ngày</b> (mỗi acc 1 tuyến bay riêng, 1 IP Proxy riêng, không chồng nhóm).<br>
+            • Đẩy mạnh bài đánh giá thật + Reels vào Top nhóm tương tác cao nhất.<br>
+            • Chốt báo cáo hiệu quả tháng 1 (Inbox, Lead B2B, số vé chốt) để quyết định nhân bản sang HeySoft / Green Power.
+          </td>
+          <td>
+            • <b>~220–250 bài share/tháng</b>.<br>
+            • <b>12–16 video ngắn</b>.<br>
+            • Báo cáo rõ ROI theo từng nhóm &amp; từng kênh.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span> Cách đo lường độ hiệu quả (Tracking 3 lớp minh bạch)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Lớp đo lường</th>
+          <th style="width:42%">Cách vận hành thực tế</th>
+          <th style="width:34%">Chỉ số KPI gửi Chị mỗi chiều Thứ 6</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Lớp 1: Hiệu suất hệ thống</b><br><span class="badge b-ok">Tự động 100% trên PC</span></td>
+          <td>Tool tự chụp ảnh màn hình trước/sau khi đăng, lưu link <code>post_url</code>, kiểm tra trạng thái gắn First Comment. Nhấp đúp file <code>XUAT-BAO-CAO-TUAN.bat</code> trên PC là xuất ngay bảng Excel tổng hợp.</td>
+          <td>• Tỉ lệ bài đăng lọt kiểm duyệt (mục tiêu ≥ 80%).<br>• Xếp hạng nhóm tốt (giữ) vs nhóm kém (thay).<br>• Tỉ lệ an toàn tài khoản (0 checkpoint).</td>
+        </tr>
+        <tr>
+          <td><b>Lớp 2: Traffic &amp; Tương tác</b><br><span class="badge b-info">UTM Link + Insights</span></td>
+          <td>Đã gắn sẵn UTM trong First Comment HeyBay:<br><code>heybay.vn/?utm_source=fb_group&amp;utm_medium=seeding&amp;utm_campaign=heybay_t12</code><br>Và tách riêng <code>utm_source=tiktok_reels</code> cho kênh video ngắn.</td>
+          <td>• Lượt click về <code>heybay.vn</code> từ từng kênh.<br>• Tổng lượt xem, bình luận, hỏi giá dưới bài share &amp; video Reels/TikTok.</td>
+        </tr>
+        <tr>
+          <td><b>Lớp 3: Chuyển đổi thật</b><br><span class="badge b-warn">Mã định danh Sale</span></td>
+          <td>Đã gắn mã vào First Comment &amp; kịch bản video:<br>• Hội nhóm FB: <b><code>HB-NHOM</code></b> (Zalo <code>0365 036 006</code> / Inbox).<br>• Video ngắn: <b><code>HB-VIDEO</code></b>.<br>• Lead B2B: file Excel riêng giao Sale đánh dấu kết quả gọi.</td>
+          <td>• Số Inbox/Zalo phát sinh từ <code>HB-NHOM</code> &amp; <code>HB-VIDEO</code>.<br>• Số đối tác B2B kết nối/báo giá thành công.<br>• Số booking/vé chốt thực tế &amp; chi phí/đơn.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span> Bảng dự toán chi phí (Minh bạch 2 phương án)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34%">Hạng mục</th>
+          <th style="width:22%">Phương án 1: Chạy ngay<br><small>(Tuần 1–2 · 1 acc + Video AI)</small></th>
+          <th style="width:24%">Phương án 2: Tăng tốc<br><small>(Tuần 3–4 · 3–5 acc riêng)</small></th>
+          <th style="width:20%">Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Phần mềm Auto Seeding, Nuôi acc, Cào B2B, AI Pool (7 key Gemini), Bộ dựng Video AI</b></td>
+          <td><b>0 đ</b></td>
+          <td><b>0 đ</b></td>
+          <td>Đã cài hoàn chỉnh trên PC công ty.</td>
+        </tr>
+        <tr>
+          <td><b>Proxy IP Việt Nam riêng</b><br><small>(1 tài khoản = 1 IP sạch độc lập)</small></td>
+          <td><b>0 – 100.000 đ / tháng</b><br><small>(hiện đã có sẵn proxy cho acc4)</small></td>
+          <td><b>250.000 – 500.000 đ / tháng</b><br><small>(~70k–100k/IP × 3–5 acc)</small></td>
+          <td>Bắt buộc khi chạy ≥ 2 acc để không khóa chùm.</td>
+        </tr>
+        <tr>
+          <td><b>Tài khoản Facebook (Via cổ)</b></td>
+          <td><b>0 đ</b><br><small>(dùng sẵn acc4 &amp; acc8 đang sống trên máy)</small></td>
+          <td><b>0 – 600.000 đ</b><br><small>(mua 1 lần nếu thêm 2–3 via ~150k–200k)</small></td>
+          <td>Chỉ mua thêm khi muốn vượt 9 bài/ngày.</td>
+        </tr>
+        <tr>
+          <td><b>Thuê duyệt / ghim bài group lớn</b></td>
+          <td><b>0 đ</b></td>
+          <td><b>0 đ</b> <small>(chưa cần tháng 1)</small></td>
+          <td>Chỉ xét sau khi đo nhóm ra đơn tốt.</td>
+        </tr>
+        <tr class="total-row">
+          <td>TỔNG DỰ TOÁN</td>
+          <td>0 – 100.000 đ / tháng</td>
+          <td>~300.000 – 500.000 đ / tháng<br><small>(+ tối đa 600k mua nick 1 lần nếu mở rộng)</small></td>
+          <td>Rất tối ưu so với Ads; tài sản dùng lâu dài.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      <b>3 đầu việc xin Chị chốt để em triển khai ngay tuần này:</b>
+      <ul>
+        <li><b>1. Chốt lộ trình ngân sách:</b> Chạy ngay Phương án 1 (<b>0 đ phát sinh thêm</b>) trong 7 ngày đầu, chiều Thứ 6 em gửi báo cáo KPI thực tế rồi mới xin duyệt ~300k–500k/tháng tiền Proxy riêng để tăng lên 3–5 acc.</li>
+        <li><b>2. Phối hợp đội Sale / CSKH (Ms Tiền · Zalo <code>0365 036 006</code>):</b> Đánh dấu nguồn khách nhắn mã <code>HB-NHOM</code> / <code>HB-VIDEO</code> + gửi em <b>5–10 ảnh/feedback khách bay thật</b> để chạy ngay Hình thức 3 (Đánh giá &amp; Trải nghiệm).</li>
+        <li><b>3. Chốt 2–3 tuyến bay trọng điểm tháng này</b> (<i>Châu Âu, Hàn Quốc, Nhật Bản, Thái Lan hay vé đoàn Du học/XKLĐ</i>) để em gom chuẩn tệp nhóm &amp; lên kịch bản video ngắn tập trung.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    Tài liệu nội bộ HEYBAY (Heyday Global) · Xuất từ hệ thống Marketing Suite PC · Ngày lập: 01/12/2026
+  </div>
+</div>
+</body>
+</html>

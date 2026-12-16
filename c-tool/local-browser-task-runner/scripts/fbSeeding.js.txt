@@ -1,0 +1,251 @@
+// Lưu tại: C:/TOOL/local-browser-task-runner/scripts/fbSeeding.js
+
+// Tập trung toàn bộ Selector Facebook ở đây để sau này đổi giao diện chỉ cần sửa 1 chỗ
+const FB_SELECTORS = {
+  // Nút Like chính của bài viết
+  likeBtn: [
+    'div[role="button"][aria-label="Thích"]',
+    'div[role="button"][aria-label="Like"]',
+  ],
+  // Nút mở khung bình luận (nếu khung chưa hiện sẵn)
+  commentTriggerBtn: [
+    'div[role="button"][aria-label="Viết bình luận"]',
+    'div[role="button"][aria-label="Leave a comment"]',
+    'div[role="button"][aria-label="Bình luận"]',
+    'div[role="button"][aria-label="Comment"]',
+  ],
+  // Ô nhập bình luận
+  commentBox: [
+    'div[role="textbox"][aria-label*="bình luận" i]',
+    'div[role="textbox"][aria-label*="comment" i]',
+    'div[contenteditable="true"][role="textbox"]',
+  ],
+  // Nút Chia sẻ bài viết
+  shareBtn: [
+    'div[role="button"][aria-label="Gửi nội dung này cho bạn bè hoặc đăng trên trang cá nhân của bạn."]',
+    'div[role="button"][aria-label="Send this to friends or post it on your profile."]',
+    'div[role="button"][aria-label="Chia sẻ"]',
+    'div[role="button"][aria-label="Share"]',
+  ],
+  // Ô nhập caption trong hộp thoại Share (nếu có)
+  shareCaptionBox: [
+    'div[role="dialog"] div[role="textbox"]',
+    'div[role="dialog"] div[contenteditable="true"]',
+  ],
+  // Nút xác nhận Chia sẻ ngay
+  shareConfirmBtn: [
+    'div[role="dialog"] div[role="button"][aria-label="Chia sẻ ngay"]',
+    'div[role="dialog"] div[role="button"][aria-label="Share now"]',
+    'div[role="dialog"] div[role="button"]:has-text("Chia sẻ ngay")',
+    'div[role="dialog"] div[role="button"]:has-text("Share now")',
+    'div[role="button"]:has-text("Chia sẻ ngay")',
+    'div[role="button"]:has-text("Share now")',
+  ],
+};
+
+// Hàm tiện ích tự có (dự phòng không phụ thuộc helpers bên ngoài)
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+function parseSpintax(text = '') {
+  let result = String(text);
+  const regex = /\{([^{}]+)\}/g;
+  while (regex.test(result)) {
+    result = result.replace(regex, (_, group) => {
+      const options = group.split('|');
+      return options[Math.floor(Math.random() * options.length)];
+    });
+  }
+  return result.trim();
+}
+
+function parseLines(input) {
+  if (Array.isArray(input)) return input.map((s) => String(s).trim()).filter(Boolean);
+  if (typeof input === 'string') {
+    return input.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+async function findFirstVisible(page, selectors, timeout = 4000) {
+  for (const sel of selectors) {
+    try {
+      const loc = page.locator(sel).first();
+      await loc.waitFor({ state: 'visible', timeout: Math.min(timeout, 1500) });
+      return loc;
+    } catch (_) {
+      // Thử selector tiếp theo
+    }
+  }
+  return null;
+}
+
+async function humanTypeText(page, locator, text) {
+  await locator.click();
+  await sleep(randInt(300, 700));
+  for (const char of text) {
+    await page.keyboard.type(char, { delay: randInt(45, 140) });
+  }
+}
+
+function assertNotCheckpoint(page) {
+  const url = page.url().toLowerCase();
+  if (
+    url.includes('/checkpoint') ||
+    url.includes('/login') ||
+    url.includes('two_step_verification')
+  ) {
+    throw new Error(`CHECKPOINT_OR_LOGOUT: ${url}`);
+  }
+}
+
+export const meta = {
+  name: 'fbSeeding',
+  description: 'Tự động Like, Comment (Spintax) và Share danh sách bài viết Facebook',
+  configSchema: {
+    postUrls: { type: 'textarea', label: 'Danh sách Link bài viết (mỗi dòng 1 link)', default: '' },
+    comments: {
+      type: 'textarea',
+      label: 'Danh sách Comment (mỗi dòng 1 mẫu, hỗ trợ {A|B|C})',
+      default: '{Giá sao shop?|Ib mình thông tin nhé|Tư vấn giúp mình với ạ}',
+    },
+    doLike: { type: 'boolean', label: 'Chạy Like', default: true },
+    doComment: { type: 'boolean', label: 'Chạy Comment', default: true },
+    doShare: { type: 'boolean', label: 'Chạy Share về tường', default: true },
+    shareCaption: {
+      type: 'text',
+      label: 'Caption khi Share (hỗ trợ {A|B|C})',
+      default: '{Thông tin hữu ích|Lưu lại tham khảo|Hay quá mọi người ơi}',
+    },
+    minDelayMs: { type: 'number', label: 'Delay tối thiểu (ms)', default: 3000 },
+    maxDelayMs: { type: 'number', label: 'Delay tối đa (ms)', default: 7000 },
+  },
+};
+
+export async function run({ page, profile, config = {}, helpers = {}, log = console.log }) {
+  const profileLabel = profile?.name || profile?.id || 'UnknownProfile';
+  const emit = (msg, level = 'INFO') => {
+    try {
+      log(`[${profileLabel}] ${msg}`, level);
+    } catch (_) {
+      console.log(`[${level}] [${profileLabel}] ${msg}`);
+    }
+  };
+
+  const postUrls = parseLines(config.postUrls);
+  const commentPool = parseLines(config.comments);
+  const minDelay = Number(config.minDelayMs) || 3000;
+  const maxDelay = Number(config.maxDelayMs) || 7000;
+
+  if (!postUrls.length) {
+    emit('Chưa nhập danh sách Link bài viết (postUrls).', 'WARN');
+    return;
+  }
+
+  for (const rawUrl of postUrls) {
+    emit(`Đang mở bài viết: ${rawUrl}`);
+    await page.goto(rawUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await sleep(randInt(minDelay, maxDelay));
+    assertNotCheckpoint(page);
+
+    // Lướt nhẹ giống người đọc bài
+    if (typeof helpers.smoothScroll === 'function') {
+      await helpers.smoothScroll(page, randInt(1500, 3000));
+    } else {
+      await page.mouse.wheel(0, randInt(250, 500));
+      await sleep(randInt(1000, 2000));
+    }
+
+    // 1. LIKE
+    if (config.doLike !== false) {
+      try {
+        const likeBtn = await findFirstVisible(page, FB_SELECTORS.likeBtn);
+        if (likeBtn) {
+          const isPressed = await likeBtn.getAttribute('aria-pressed');
+          if (isPressed === 'true') {
+            emit(`Bài viết đã Like trước đó -> Bỏ qua.`);
+          } else {
+            await likeBtn.click();
+            emit(`Like thành công: ${rawUrl}`, 'SUCCESS');
+            await sleep(randInt(minDelay, maxDelay));
+          }
+        } else {
+          emit(`Không tìm thấy nút Like ở: ${rawUrl}`, 'WARN');
+        }
+      } catch (err) {
+        emit(`Lỗi Like: ${err.message}`, 'ERROR');
+      }
+    }
+
+    assertNotCheckpoint(page);
+
+    // 2. COMMENT
+    if (config.doComment !== false && commentPool.length > 0) {
+      try {
+        const rawCmt = commentPool[Math.floor(Math.random() * commentPool.length)];
+        const finalCmt = parseSpintax(rawCmt);
+
+        let commentBox = await findFirstVisible(page, FB_SELECTORS.commentBox, 2500);
+        if (!commentBox) {
+          const trigger = await findFirstVisible(page, FB_SELECTORS.commentTriggerBtn, 2500);
+          if (trigger) {
+            await trigger.click();
+            await sleep(randInt(1000, 2000));
+            commentBox = await findFirstVisible(page, FB_SELECTORS.commentBox, 3000);
+          }
+        }
+
+        if (commentBox) {
+          await humanTypeText(page, commentBox, finalCmt);
+          await sleep(randInt(500, 1200));
+          await page.keyboard.press('Enter');
+          emit(`Comment thành công ("${finalCmt}")`, 'SUCCESS');
+          await sleep(randInt(minDelay, maxDelay));
+        } else {
+          emit(`Không tìm thấy ô nhập Comment ở: ${rawUrl}`, 'WARN');
+        }
+      } catch (err) {
+        emit(`Lỗi Comment: ${err.message}`, 'ERROR');
+      }
+    }
+
+    assertNotCheckpoint(page);
+
+    // 3. SHARE
+    if (config.doShare !== false) {
+      try {
+        const shareBtn = await findFirstVisible(page, FB_SELECTORS.shareBtn);
+        if (shareBtn) {
+          await shareBtn.click();
+          await sleep(randInt(1500, 3000));
+
+          if (config.shareCaption) {
+            const captionBox = await findFirstVisible(page, FB_SELECTORS.shareCaptionBox, 2500);
+            if (captionBox) {
+              const spunCaption = parseSpintax(config.shareCaption);
+              await humanTypeText(page, captionBox, spunCaption);
+              await sleep(randInt(500, 1000));
+            }
+          }
+
+          const confirmBtn = await findFirstVisible(page, FB_SELECTORS.shareConfirmBtn, 4000);
+          if (confirmBtn) {
+            await confirmBtn.click();
+            emit(`Share thành công: ${rawUrl}`, 'SUCCESS');
+            await sleep(randInt(minDelay, maxDelay));
+          } else {
+            emit(`Mở được bảng Share nhưng không thấy nút "Chia sẻ ngay".`, 'WARN');
+          }
+        } else {
+          emit(`Không tìm thấy nút Share ở: ${rawUrl}`, 'WARN');
+        }
+      } catch (err) {
+        emit(`Lỗi Share: ${err.message}`, 'ERROR');
+      }
+    }
+
+    await sleep(randInt(minDelay, maxDelay));
+  }
+
+  emit('Hoàn tất toàn bộ danh sách bài viết.', 'SUCCESS');
+}

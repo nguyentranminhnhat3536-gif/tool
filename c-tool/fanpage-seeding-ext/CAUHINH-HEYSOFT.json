@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "exportedAt": "2026-12-11T05:11:37.618Z",
+  "settings": {
+    "mode": "semi_auto",
+    "requirePageProfile": true,
+    "enableSelfCheck30m": true,
+    "allowPhoneInComment": false,
+    "showFloatingDock": true,
+    "aiProvider": "spintax",
+    "minPostComments": 3,
+    "maxPerDay": 10,
+    "maxPerHour": 3,
+    "maxPostPerDay": 3,
+    "maxSharePerDay": 5,
+    "maxBumpPerDay": 5,
+    "minGapSecs": 60,
+    "maxGapSecs": 180,
+    "activeStartHour": 8,
+    "activeEndHour": 21,
+    "activeEndMin": 30,
+    "protectedPageKeywords": [
+      "green power",
+      "heybay",
+      "tổng đại lý vé máy bay heybay",
+      "heysoft"
+    ],
+    "includeKeywords": [
+      "chuyển đổi số",
+      "phần mềm quản lý",
+      "ERP",
+      "CRM",
+      "tự động hoá",
+      "quy trình",
+      "quản trị doanh nghiệp",
+      "vận hành",
+      "excel",
+      "số hoá",
+      "AI Agent",
+      "quản lý bán hàng",
+      "quản lý kho",
+      "SME",
+      "khởi nghiệp"
+    ],
+    "excludeKeywords": [
+      "tuyển dụng",
+      "việc làm",
+      "cho thuê",
+      "bất động sản",
+      "lô đề",
+      "vay tiền",
+      "vé máy bay",
+      "du lịch",
+      "săn vé"
+    ],
+    "pagePersona": "HEYSOFT — phần mềm & chuyển đổi số cho doanh nghiệp, tôn chỉ \"Tối ưu vận hành với hệ sinh thái phần mềm & AI Agent\". Giọng điệu như một chuyên gia chuyển đổi số điềm đạm, nói bằng lợi ích vận hành và số liệu, chia sẻ kiến thức trước — không chào bán lộ liễu. Thế mạnh: phần mềm may đo tích hợp CRM/ERP/AI Agent theo nhu cầu; tự động hoá luồng việc giúp cắt tới 40% chi phí vận hành; hỗ trợ kỹ thuật 24/7, bàn giao chuẩn chỉ. Đối tượng: CEO, chủ SME, giám đốc vận hành. Xưng \"bên mình\", gọi khách là \"anh chị/bác\".",
+    "spintaxTemplates": [
+      "{Góc nhìn hay|Chuẩn thực tế|Đồng ý với bác}: {quản lý rời rạc qua Excel rất dễ thất thoát|số hoá quy trình giúp đỡ đau đầu hẳn|tự động hoá mới scale nổi}.",
+      "{Bên mình từng gặp|DN mình cũng từng|Thực tế nhiều nơi} {ôm Excel đến mệt|chi phí vận hành phình mà hiệu suất kém|làm thủ công nên sai sót nhiều}{.|!}",
+      "{Hay quá|Bài chất lượng|Cảm ơn bác chia sẻ}. {Đúng điều nhiều SME đang loay hoay|Chủ đề quản trị này rất đáng đọc|Lưu lại ngẫm dần}.",
+      "{Hóng kinh nghiệm chuyển đổi số của mọi người|Theo dõi chủ đề này học hỏi thêm|Lưu bài áp dụng dần}{.|!}",
+      "{Theo mình|Kinh nghiệm thực tế|Góp một góc nhìn}: {nên số hoá từ khâu đau nhất trước|chọn phần mềm may đo theo nhu cầu hơn là ôm bộ to|đo bằng chỉ số tiết kiệm chi phí cụ thể}.",
+      "{Chủ đề số hoá này đúng nghề bên mình|Vụ tự động hoá quy trình mình có kinh nghiệm} — {bác nào cần trao đổi cứ nhắn|ai cần tư vấn lộ trình cứ inbox} nhé."
+    ],
+    "shareCaptionTemplates": [
+      "{Chia sẻ anh chị bài hữu ích|Bài đáng đọc cho chủ DN|Lưu lại cho team vận hành} — {góc chuyển đổi số & tự động hoá|kinh nghiệm quản trị vận hành}. {HEYSOFT|Tối ưu vận hành với phần mềm & AI Agent.}"
+    ],
+    "bumpTemplates": [
+      "{Up cho anh chị đang tìm giải pháp vận hành|Đẩy lại cho chủ DN quan tâm số hoá|Lên cho ai cần tự động hoá}{!|.} {Cần tư vấn lộ trình cứ nhắn|Inbox để nhận demo nhé}."
+    ]
+  }
+}

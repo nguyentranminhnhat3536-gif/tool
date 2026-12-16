@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TEN_QUA}} — {{TEN_TEP}}</title>
+  <style>
+    :root { --ink:#18212b; --muted:#586574; --brand:#0b6e69; --paper:#fff; --wash:#f0f7f6; --line:#d8e4e2; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:auto; padding:24px 20px 64px; } .hero { padding:48px 0 32px; } .eyebrow { color:var(--brand); font-weight:700; font-size:.86rem; text-transform:uppercase; letter-spacing:.08em; }
+    h1 { font-size:clamp(2rem,7vw,3.5rem); line-height:1.08; letter-spacing:-.04em; margin:12px 0; } h2 { font-size:1.35rem; margin:0 0 10px; } p { margin:0 0 16px; } .sub,.note { color:var(--muted); }
+    section { padding:30px 0; border-top:1px solid var(--line); } ul,ol { padding-left:1.25rem; } li { margin:8px 0; } .proof { background:var(--wash); border-radius:14px; padding:22px; }
+    form { background:var(--wash); padding:24px; border-radius:16px; } label { display:block; font-weight:650; margin:14px 0 5px; } input,select { width:100%; border:1px solid #aebfbd; border-radius:8px; padding:12px; font:inherit; background:white; }
+    .consent { display:flex; gap:9px; align-items:flex-start; font-size:.88rem; font-weight:400; margin-top:16px; } .consent input { width:auto; margin-top:5px; }
+    button { width:100%; margin-top:18px; padding:14px; border:0; border-radius:8px; background:var(--brand); color:white; font:700 1rem inherit; cursor:pointer; } button:hover { background:#085954; }
+    @media (max-width:480px) { main { padding-inline:16px; } .hero { padding-top:30px; } form { padding:18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">{{NHOM_KHACH}}</p>
+      <h1>{{HEADLINE_TU_04_THONG_DIEP}}</h1>
+      <p class="sub">{{SUB_TU_04_THONG_DIEP}}</p>
+    </header>
+    <section><h2>Quà này dành cho ai?</h2><p>{{CAU_LOAI_TRU_TU_05}}</p></section>
+    <section><h2>Nếu anh/chị đang gặp cảnh này</h2><p>{{NOI_DAU_BANG_CHU_KHACH}}</p></section>
+    <section><h2>Trong {{TEN_QUA}}, anh/chị nhận được</h2><ol><li>{{BUOC_1}}</li><li>{{BUOC_2}}</li><li>{{BUOC_3}}</li></ol></section>
+    <section><div class="proof"><h2>Vì sao có thể tin bộ này?</h2><p>{{PROOF_POINT_CO_KIEM_CHUNG}}</p></div></section>
+    <section id="nhan-qua">
+      <h2>Gửi {{TEN_QUA}} cho tôi</h2><p class="note">Điền nhanh bên dưới. Bộ quà được gửi qua email để anh/chị giữ lại xem dần.</p>
+      <form action="{{FORM_ACTION_URL}}" method="post">
+        <label for="name">Anh/chị tên là gì?</label><input id="name" name="name" autocomplete="name" required>
+        <label for="email">Email để nhận quà</label><input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="filter-1">{{CAU_PHAN_TEP_TU_02}}</label><select id="filter-1" name="tep_khach" required>{{LUA_CHON_TEP}}</select>
+        <label for="filter-2">{{CAU_NOI_DAU_UU_TIEN}}</label><select id="filter-2" name="noi_dau_uu_tien" required>{{LUA_CHON_NOI_DAU}}</select>
+        <input type="hidden" name="utm_source">
+        <input type="hidden" name="utm_medium">
+        <input type="hidden" name="utm_campaign">
+        <input type="hidden" name="utm_content">
+        <input type="hidden" name="utm_term">
+        <input type="hidden" name="landing_version" value="{{LANDING_VERSION}}">
+        <label class="consent"><input name="consent" type="checkbox" value="yes" required> Tôi đồng ý nhận {{TEN_QUA}} và các email tiếp theo liên quan đến nội dung này.</label>
+        <button type="submit">{{CTA_KHAN_HIEM_THEO_DO_HOP}}</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const query = new URLSearchParams(window.location.search);
+    const defaults = { utm_source: "direct", utm_medium: "none", utm_campaign: "untracked", utm_content: "", utm_term: "" };
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+      const field = document.querySelector(`[name="${key}"]`);
+      if (field) field.value = query.get(key) || defaults[key];
+    }
+  </script>
+</body>
+</html>

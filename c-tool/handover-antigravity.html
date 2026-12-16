@@ -1,0 +1,283 @@
+<title>Bàn giao Antigravity</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: single-column document with side gutters, readable measure */
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #4b5563;
+  --accent: #0f6b6e;
+  --accent-dark: #0b5f62;
+  --border: #e5e7eb;
+  --surface: #f9fafb;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --max-width: 900px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --fg: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --accent-dark: #60a5fa;
+    --border: #334155;
+    --surface: #1e293b;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --fg: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #38bdf8;
+  --accent-dark: #60a5fa;
+  --border: #334155;
+  --surface: #1e293b;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+html { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2rem max(env(safe-area-inset-top, 0px), 1rem) 3rem max(env(safe-area-inset-bottom, 0px), 1rem);
+}
+h1, h2, h3, h4 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.25; }
+h1 { font-size: 1.75rem; margin: 0 0 0.5rem 0; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem 0; color: var(--accent); }
+h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem 0; color: var(--fg); }
+p { margin: 0 0 1rem 0; }
+ul, ol { margin: 0 0 1rem 0; padding-left: 1.25rem; }
+li { margin: 0.35rem 0; }
+a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { opacity: 0.9; }
+
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.5rem 0 1.5rem 0; font-size: 0.875rem; color: var(--muted); }
+.meta span { white-space: nowrap; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+.section { margin-bottom: 2rem; }
+
+table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.5rem 0; font-size: 0.9rem; }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+th { background: var(--surface); color: var(--fg); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+tr:nth-child(even) td { background: var(--surface); }
+@media (prefers-color-scheme: dark) {
+  tr:nth-child(even) td { background: rgba(255,255,255,0.03); }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  margin: 0 0.2rem 0.2rem 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+.tag.p0 { border-color: var(--danger); color: var(--danger); }
+.tag.p1 { border-color: var(--warning); color: var(--warning); }
+.tag.p2 { border-color: var(--accent); color: var(--accent); }
+
+.checklist { list-style: none; padding-left: 0; margin: 0.75rem 0 1.5rem 0; }
+.checklist li { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.45rem 0; }
+.checklist input[type="checkbox"] { margin-top: 0.18rem; flex-shrink: 0; accent-color: var(--accent); }
+.checklist .label { min-width: 0; }
+
+.warn {
+  border-left: 4px solid var(--danger);
+  background: rgba(185, 28, 28, 0.06);
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+.warn .t { font-weight: 700; color: var(--danger); }
+
+.note {
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.small { font-size: 0.85rem; color: var(--muted); }
+.kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; background: var(--surface); padding: 0.1rem 0.35rem; border: 1px solid var(--border); border-radius: 0.25rem; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.4rem; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 0.4rem 0.5rem; }
+}
+</style>
+
+<header>
+  <h1>Bàn giao Antigravity</h1>
+  <div class="meta">
+    <span><strong>Ngày:</strong> 05/12/2026 (giờ Việt Nam)</span>
+    <span><strong>Người nhận:</strong> Antigravity</span>
+    <span><strong>Chủ đề:</strong> Marketing HeyBay</span>
+    <span><strong>Mã nguồn:</strong> C:\TOOL\marketing-suite-local\marketing-suite</span>
+    <span><strong>Bản chạy:</strong> /home/ethan/marketing-suite (WSL Ubuntu)</span>
+  </div>
+  <p class="small">Tài liệu này được viết từ bản bàn giao <code>HANDOFF-ANTIGRAVITY-MARKETING-SUITE-2026-12-05.md</code>, kế hoạch <code>plan.md</code>, bản giao crawl <code>HANDOFF-ANTIGRAVITY-HEYBAY-CRAWL.md</code> và spec <code>MARKETING-SUITE-SPEC.md</code>. Mỗi thay đổi đi kèm: tệp đã sửa, kết quả kiểm thử, sai khác giữa ca giả lập và ca chạy thật, lỗi còn mở, thư mục sao lưu, cách hoàn tác.</p>
+</header>
+
+<hr>
+
+<section class="section">
+  <h2>1. Phạm vi bàn giao</h2>
+  <p>Antigravity tiếp tục cải thiện Marketing Suite theo ba nhóm ưu tiên:</p>
+  <ul>
+    <li><strong>P0 — Tin cậy (làm trước, thay đổi nhỏ có thể quay lui):</strong> mục 1–5 của backlog.</li>
+    <li><strong>P1 — Chất lượng dữ liệu và vận hành:</strong> mục 6–11.</li>
+    <li><strong>P2 — UX và triển khai:</strong> mục 12–14.</li>
+  </ul>
+  <p>Nghiệm thu cuối mỗi đợt do người vận hành xác nhận trên bảng chạy thật trước khi mở rộng sang đợt kế tiếp.</p>
+</section>
+
+<section class="section warn">
+  <h2>2. Ranh giới — KHÔNG được làm</h2>
+  <p class="t">Dưới đây là ranh giới đã chốt trước, Antigravity <strong>không được triển khai</strong>:</p>
+  <table>
+    <tr><th style="width:50%">Không được làm</th><th>Lý do</th></tr>
+    <tr><td>Cho acc cá nhân tự đăng bài lên trang cá nhân theo điều phối</td><td>Tạo hành vi chéo (astroturfing / coordinated inauthentic behavior), vi phạm chính sách nền tảng xã hội.</td></tr>
+    <tr><td>Tự tạo cuộc hội thoại giữa 2–3 acc mình kiểm soát để "thu hút sự chú ý"</td><td>Tương tự trên, là hành vi inauthentic, dễ bị Meta chặn acc và Fanpage.</td></tr>
+    <tr><td>Xây dựng trên multi-account / scraping modules (acc-manager fingerprint + per-account proxy, auto-share spintax, scrape số khách)</td><td>Ràng buộc đã chốt: chỉ dùng acc thực tế đã công khai, không xây trên các module này.</td></tr>
+  </table>
+  <p><strong>Định hướng thay thế hợp pháp:</strong> đăng từ <strong>Fanpage HeyBay</strong> qua Meta Graph API (đã kết nối, 4 bản nháp <code>HB-PAGE-GIOBAY</code>, <code>HB-PAGE-DOIVE</code>, <code>HB-PAGE-GIADINH</code>, <code>HB-PAGE-FAQ</code> đã có trong Nuôi Fanpage). Tương tác thật từ <strong>Inbox Hub</strong> (Graph API, quét mỗi 3 phút), sale trả lời từ inbox. Không tạo hội thoại giả, không điều phối nhiều acc ẩn danh.</p>
+</section>
+
+<section class="section">
+  <h2>3. Tài khoản, phân hệ và Sheet tham khảo</h2>
+  <table>
+    <tr><th style="width:40%">Thành phần</th><th>Chi tiết</th></tr>
+    <tr><td>Acc bình luận</td><td><code>acc02</code>, <code>acc04</code> (luân phiên dùng <code>data/heybay-saved-posts.jsonl</code>)</td></tr>
+    <tr><td>Acc share HeyBay</td><td><code>acc30</code></td></tr>
+    <tr><td>Tab bình luận thực tế (Sheet)</td><td><code>gid=1553952017</code></td></tr>
+    <tr><td>Tab kho link bình luận</td><td><code>gid=663471510</code></td></tr>
+    <tr><td>Tab share HeyBay đã xác minh</td><td><code>gid=464956253</code></td></tr>
+    <tr><td>Tab PILOT LEAD THEO TUYẾN</td><td><code>gid=203047243</code></td></tr>
+    <tr><td>Trạng thái acc (04/12)</td><td>6 acc active, 1 acc mới; sổ chặn: <code>acc11</code>, <code>acc22</code>, <code>acc29</code></td></tr>
+    <tr><td>Quyền nhóm</td><td><code>acc02</code> và <code>acc04</code> mỗi acc có 8 nhóm có thể bình luận</td></tr>
+    <tr><td>Sổ chia sẻ theo cụm</td><td>5 chờ duyệt, 7 chưa xác minh, 2 lỗi, 1 bị giới hạn (chưa có lượt đã đăng xác minh)</td></tr>
+    <tr><td>Lịch sử bình luận 04/12</td><td>11 dòng ghi chú tag xanh, cần mở Facebook kiểm tra tag bấm được dẫn đúng Page</td></tr>
+    <tr><td>Hotline</td><td><code>0365 036 006</code> chỉ dùng khi nhóm cho phép, không tính vào ca nghiệm thu tag</td></tr>
+    <tr><td>Test baseline (đã chạy)</td><td>nuoi-fanpage 22 đạt; marketing-suite 70 + 25 đạt; ai-pool 3 đạt</td></tr>
+  </table>
+</section>
+
+<section class="section">
+  <h2>4. Mốc thực hiện</h2>
+  <table>
+    <tr><th style="width:22%">Ngày</th><th style="width:44%">Việc cần hoàn tất</th><th>Bằng chứng bàn giao</th></tr>
+    <tr>
+      <td><strong>Thứ Sáu 05/12</strong></td>
+      <td>Rà từng acc theo vai trò. Lập danh sách nhóm đúng tuyến cho hai acc bình luận (<code>acc02</code>, <code>acc04</code>) và nhóm đúng thương hiệu cho hai acc share. Kiểm tra quyền đọc, bình luận, chia sẻ bằng đúng acc phụ trách.</td>
+      <td>Danh sách acc và nhóm với trạng thái thực tế. Ghi acc cần đăng nhập lại, đang checkpoint, hoặc đã xác nhận bị vô hiệu hóa.</td>
+    </tr>
+    <tr>
+      <td><strong>Thứ Bảy 06/12 – Chủ Nhật 06/12</strong></td>
+      <td>Dùng luồng mục 2 để gửi yêu cầu tham gia cho mỗi cặp acc × nhóm đã duyệt và còn thiếu quyền. Nhóm có câu hỏi xét duyệt chuyển người phụ trách trả lời. Ưu tiên sẵn một nhóm HeyBay phù hợp đã có quyền chia sẻ và một bài phù hợp có thể tag Page.</td>
+      <td>Danh sách theo acc × nhóm: <strong>Có quyền</strong>, <strong>Đã gửi yêu cầu</strong>, <strong>Chờ duyệt</strong>, hoặc <strong>Cần xử lý</strong>. Một yêu cầu đã gửi chưa đủ để đánh dấu có quyền.</td>
+    </tr>
+    <tr>
+      <td><strong>Thứ Hai 07/12</strong></td>
+      <td>Nghiệm thu: ít nhất <strong>1 bài chia sẻ HeyBay đã hiển thị</strong> trong nhóm đúng chủ đề và <strong>1 bình luận có đủ câu, kèm tag bấm được đến đúng Page HeyBay</strong>. Dùng bài và nhóm được phép, theo đúng vai trò đã phân. Giữ Green Power trong luồng riêng.</td>
+      <td>Hai link trực tiếp, thời điểm, tên acc, ảnh đối chiếu sau khi tải lại. Nếu FB chưa cho xem, ghi <strong>Chờ duyệt</strong>, <strong>Chưa xác minh</strong>, hoặc lý do cụ thể.</td>
+    </tr>
+  </table>
+</section>
+
+<section class="section">
+  <h2>5. Checklist chi tiết theo nhóm</h2>
+
+  <h3>P0 — Tin cậy (mục 1–5)</h3>
+  <ul class="checklist">
+    <li><input type="checkbox" disabled><span class="label"><strong>1. Trạng thái job bền qua restart và cập nhật đồng thời.</strong> Áp dụng đường ghi nguyên tử cho mỗi tệp (tạo file tạm rồi đổi tên), tái sử dụng cách ghi tại <code>ext_bridge.rs</code>. Giữ bản hợp lệ cuối, trả lỗi ghi có tên phân hệ, lưu trạng thái xác minh nếu worker đã thực hiện thao tác ngoài hệ thống. Xác định bên sở hữu từng tệp để tránh hai bên ghi đè. <span class="tag p0">P0</span> <br><small>Đạt khi: khởi động lại giữa các bước ghi vẫn đọc được phiên bản hợp lệ. Hai job hoàn tất đồng thời giữ đủ kết quả. Lỗi đĩa hiện rõ và job cần hậu kiểm được giữ lại.</small></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>2. Bảo vệ cấu hình và dữ liệu nhạy cảm trên máy.</strong> Trong bản vận hành, xác thực mặc định <strong>chặn</strong> nếu cấu hình thiếu hoặc lỗi (không cho qua nếu token rỗng). Kiểm tra quyền thư mục dữ liệu, SQLite, file WAL, bản sao và tệp Telegram ở Windows. Chỉ dùng dữ liệu đã che trong test. Tách secrets khỏi mã, export, ảnh chụp và bản sao bàn giao. <span class="tag p0">P0</span> <br><small>Đạt khi: thiếu token làm panel từ chối yêu cầu cần xác thực. Dữ liệu nhạy cảm chỉ đọc được bởi tài khoản chạy dịch vụ hoặc người được cấp quyền. Marker giả không xuất hiện trong log, CSV hoặc Telegram.</small></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>3. Tách nhịp dịch vụ khỏi tình trạng từng job.</strong> Giữ nhịp tiến trình riêng. Mỗi luồng ghi <code>last_attempt_at</code>, <code>last_ok_at</code>, kết quả và lý do <code>waiting</code>, <code>paused</code>, <code>blocked</code>, <code>unreachable</code> hoặc <code>failed</code>. Trong giờ nghỉ dùng <code>paused</code>. Nếu dữ liệu điều phối thiếu, giữ snapshot gần nhất có giờ và hoãn tác vụ phụ thuộc. <span class="tag p0">P0</span> <br><small>Đạt khi: Dashboard và Telegram cùng hiển thị chính xác thời điểm và nguyên nhân. Mỗi lượt chạy có kết quả có thể truy vết.</small></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>4. Đối soát Google Sheet đúng workbook, đúng tab, đúng lần ghi.</strong> Lập bảng đích cho lead, bình luận đã xác minh, kho bài, share đã xác minh và dashboard từ cấu hình thực tế. Cho mỗi tab một đường ghi có trách nhiệm. Dùng kiểm tra gid, header và đọc đối soát theo mã dòng. Nếu remote đã ghi mà phản hồi mất, đọc lại trước khi quyết định gửi lại. Áp dụng tương tự cho Sheet đăng ký ở module Web. <span class="tag p0">P0</span> <br><small>Đạt khi: tab đổi tên vẫn ghi đúng gid. Chọn sai gid hoặc đổi schema thì từ chối có lý do. Hai lần cùng bản ghi hoặc timeout sau ghi chỉ tạo một dòng. Ô công thức và phần dashboard ngoài vùng append giữ nguyên trong bản Sheet test. Báo trạng thái từng tab độc lập.</small></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>5. Một định nghĩa về share và bình luận thành công.</strong> Share có 4 trường tách biệt: trạng thái, link bài gốc, link bài trong nhóm, thời điểm xác minh. Bình luận dùng sổ <code>comment_delivery_ledger.py</code> cho trạng thái và bằng chứng. Tag xác minh và phương án dự phòng có cột riêng. Dữ liệu lịch sử thiếu bằng chứng đưa vào danh sách cần đối soát. <span class="tag p0">P0</span> <br><small>Đạt khi: bài chờ duyệt, bài nguồn Reel và trạng thái không rõ không tăng KPI đã xác minh. Link minh chứng trong báo cáo trỏ đúng bài nhóm. Upload timeout không dẫn tới đăng lại. Panel, CSV, Sheet và Telegram cho cùng số theo cùng kỳ và cùng nguồn.</small></span></li>
+  </ul>
+
+  <h3>P1 — Chất lượng dữ liệu và vận hành (mục 6–11)</h3>
+  <ul class="checklist">
+    <li><input type="checkbox" disabled><span class="label"><strong>6. Facebook, Web, danh bạ và lead theo chuyên môn sale.</strong> Lấy tập mẫu đã ẩn danh từ nguồn được phép, cân bằng theo Đức, Phần Lan, hãng bay và ngôn ngữ. Sale đánh dấu nhu cầu thật, tuyến, người phụ trách và lý do loại. Đo từng bước từ dữ liệu nhập đến lead được nhận. Gộp định danh bài, miền doanh nghiệp và danh sách khách đã làm việc. Lưu nguồn và thời điểm thu được của từng lead. <span class="tag p1">P1</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>7. Tìm nhóm và quản lý quyền nhóm.</strong> Chuẩn hóa danh mục theo ID hoặc URL, quốc gia, ngôn ngữ, chủ đề, thị trường sale, nguồn và lần kiểm tra cuối. Nhóm quốc tế chọn theo mức liên quan, quy định nhóm và chất lượng thảo luận. Cập nhật quyền từ thao tác hợp lệ của người phụ trách. Chỉ dùng bài có quyền truy cập và giữ số mẫu thành viên ở mức tổng hợp phục vụ đánh giá nhóm. <span class="tag p1">P1</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>8. Kho bài bình luận, chất lượng AI và duyệt nội dung.</strong> Hiển thị lý do bài đủ hoặc thiếu điều kiện và hiển thị khâu đọc bài tách khâu viết nháp. Giữ Gemini đọc và Claude viết theo cấu hình đã duyệt. Dùng mẫu đã ẩn danh để kiểm tra chất lượng khi đổi model. Mốc 50 dùng làm chỉ báo xét bài theo yêu cầu trước; các điều kiện liên quan, có quyền và chống trùng kiểm tra riêng. Cho người phụ trách xem nháp, nhận diện thương hiệu rõ và chủ động xác nhận nội dung. <span class="tag p1">P1</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>9. Share theo cụm, seeding và nội dung Fanpage.</strong> Hiển thị quyết định vì sao Reel vào hoặc rớt một cụm, các nhóm đi kèm và bản xem trước caption theo cụm. Khóa nội dung đã duyệt theo phiên bản. So trùng theo thương hiệu, bài gốc và nhóm. Dùng một lịch Fanpage cho những bài Page đã duyệt. Theo dõi riêng phần tiếp nhận của nhóm và link thật sau khi xuất hiện. <span class="tag p1">P1</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>10. Hộp thư hợp nhất, tài khoản, proxy và tình trạng phiên.</strong> Tạo một bảng điều hành sáu slot từ <code>profile_session_lock.py</code>: có mốc xác minh, khóa đang dùng, điều kiện cần người quản lý và đường mở phiên đúng tài khoản. Gom quyền của Inbox theo nguồn và thương hiệu, có nháp và hàng chờ bàn giao cho sale. Mask dữ liệu cá nhân xuyên suốt màn hình và bản xuất. Giữ hồ sơ phiên khi cách ly để người có quyền quyết định xử lý. <span class="tag p1">P1</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>11. Claude Code, báo cáo Telegram 16:00 và soạn bài cá nhân.</strong> Tách tiêu đề kỳ, số ngày lịch và tình trạng hiện tại. Đưa báo cáo có số cố định ra trước, Claude nhận dữ liệu tối thiểu để viết nhận xét. Tạo báo cáo số liệu ngay cả khi model lỗi. Lưu receipt cho từng kỳ, cho phép đối soát lần gửi chưa rõ và hiển thị kỳ bỏ lỡ do máy offline. Dùng chung lịch hiện tại. Nhánh cá nhân đề xuất nội dung linh hoạt, mở đầu rõ và dùng nguồn sự kiện cá nhân khi chủ tài khoản cung cấp. Chủ tài khoản duyệt và đăng thủ công. <span class="tag p1">P1</span></span></li>
+  </ul>
+
+  <h3>P2 — UX và triển khai (mục 12–14)</h3>
+  <ul class="checklist">
+    <li><input type="checkbox" disabled><span class="label"><strong>12. Màn hình điều hành và hiệu năng panel.</strong> Áp dụng cách bố trí của mục Bài cá nhân và Lời mời cho các luồng khác. Trang Tổng overview cho thấy việc hôm nay, việc cần người xử lý, nhịp gần nhất và link đi đúng bước. Hạn chế polling ở tab đang xem và gộp request trùng. <span class="tag p2">P2</span> <br><small>Đạt khi: từ Tổng quan mở được việc lỗi, xem lý do và tới bước tiếp theo trong tối đa hai lần bấm. Ca có dữ liệu, rỗng, stale và lỗi đều rõ ở desktop và 390 px. Tab ẩn giảm tải và một request chậm không ghi đè snapshot mới.</small></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>13. SEO, Web Crawler, WordPress, backlink và tiện ích.</strong> Dùng lại trạng thái job và cách hiển thị bằng chứng. SEO/Web lưu nguồn và thời điểm audit. WordPress preview diff, xác nhận thay đổi trước ghi, kiểm tra quyền và thử phục hồi trên site bản thử. Backlink ghi lý do lỗi hữu ích và lịch kiểm tra theo website đã cấu hình. <span class="tag p2">P2</span></span></li>
+    <li><input type="checkbox" disabled><span class="label"><strong>14. Triển khai, kiểm thử và bàn handover phiên bản.</strong> Tạo manifest build chứa phiên bản và hash các tệp cần deploy. Chọn một đường khởi động mỗi dịch vụ, thêm kiểm tra sức khỏe và xác nhận job đang chạy trước khi restart chọn lọc. Sao lưu dữ liệu đúng cách và diễn tập quay lui. Đưa các ca kiểm thử Python, Rust trọng yếu và UI tối thiểu vào một lệnh smoke, chạy với fixture riêng. <span class="tag p2">P2</span> <br><small>Đạt khi: có thể xác định chính xác bản đang chạy từ panel. Worker đang làm việc không bị mất do cập nhật phân hệ khác. Khởi động và rollback trên bản thử có thể lặp lại. Báo cáo kiểm thử ghi rõ phạm vi, build và lỗi còn lại.</small></span></li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>6. Bằng chứng cần bàn giao cuối mỗi đợt</h2>
+  <table>
+    <tr><th style="width:30%">Đợt</th><th>Bằng chứng cần bàn giao</th></tr>
+    <tr><td><strong>Đợt 1 — Độ tin cậy</strong></td><td>Xác minh được ghi nguyên tử, lịch sử sau restart và một định nghĩa thành công có bằng chứng.</td></tr>
+    <tr><td><strong>Đợt 2 — Dữ liệu và điều phối</strong></td><td>Số nhóm đã tìm và đã crawl, số bài thiếu link, số lead đạt theo tuyến và loại khách, lý do loại phổ biến, cùng lỗi còn mở. Xác nhận bản Windows khớp bản WSL.</td></tr>
+    <tr><td><strong>Đợt 3 — Gọn UI và ổn định release</strong></td><td>Chụp hai kích thước (desktop và 390 px) và kiểm tra toàn bộ luồng thử. Báo cáo kiểm thử ghi rõ phạm vi, build và lỗi còn lại.</td></tr>
+  </table>
+  <p class="small">Mỗi đợt trả: thay đổi, test đã chạy, bằng chứng và cách khôi phục theo phiên bản.</p>
+</section>
+
+<section class="section">
+  <h2>7. Lệnh kiểm thử đã chạy (baseline)</h2>
+  <p>Chạy trong WSL tại các thư mục tương ứng:</p>
+  <table>
+    <tr><th style="width:28%">Thư mục</th><th style="width:47%">Lệnh</th><th>Kết quả</th></tr>
+    <tr><td><code>nuoi-fanpage</code></td><td><code>python3 -m unittest discover -s tests -q</code></td><td>22 đạt</td></tr>
+    <tr><td rowspan="2"><code>marketing-suite</code></td><td><code>python3 -m unittest -q test_profile_session_lock test_comment_delivery_goi_a test_comment_group_access test_heybay_sheet_cmt_queue test_heybay_lead_pilot test_reel_share_drafts test_model_eval test_verify_live_comments</code></td><td>70 đạt</td></tr>
+    <tr><td><code>python3 -m unittest -q test_heybay_group_discovery_join test_nion_saved_posts test_nion_batch</code></td><td>25 đạt</td></tr>
+    <tr><td><code>ai-pool</code></td><td><code>python3 -m unittest -q test_router</code></td><td>3 đạt</td></tr>
+  </table>
+  <p class="small">Lệnh kiểm thử hiện tại từ thư mục mã nguồn Windows:</p>
+  <p class="kbd">python -B -m unittest test_nion_batch test_nion_saved_posts test_comment_group_access</p>
+  <p class="small">Kết quả lần bàn giao: <strong>17/25 ca đạt, 8 ca lỗi có sẵn</strong>. Phân loại lỗi theo mã đang chạy và yêu cầu đã chốt. Ghi riêng lỗi cũ và lỗi do thay đổi mới để nghiệm thu.</p>
+</section>
+
+<section class="section">
+  <h2>8. Quy tắc dừng và quay lui</h2>
+  <ul>
+    <li>Nếu hết thời gian hoặc chưa đủ mẫu, bàn giao đến bước vừa xác minh, kèm lệnh chạy lại và điều kiện còn thiếu.</li>
+    <li>Dừng ở chế độ nháp nếu model mới chưa đạt, chưa kiểm tra được đích gửi hoặc chưa thử quay lui.</li>
+    <li>Giữ nguyên lịch sử chống trùng và các lượt đã bấm gửi đang chờ xác minh.</li>
+    <li>Khi quay lui: giữ cấu hình cũ, dùng sổ chống trùng và tiếp tục đối chiếu các lượt đã bấm gửi.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>9. Liên hệ và phối hợp</h2>
+  <table>
+    <tr><th style="width:30%">Vai trò</th><th>Nhiệm vụ</th></tr>
+    <tr><td>Người vận hành</td><td>Xác nhận nghiệm thu từng mục.</td></tr>
+    <tr><td>Quản trị viên</td><td>Thay đổi phân công acc và duyệt nhóm.</td></tr>
+    <tr><td>Sale</td><td>Đánh giá chất lượng lead, xác nhận booking 28 ngày trước khi chốt mục tiêu bằng số.</td></tr>
+  </table>
+  <p class="small">Văn bản này là backlog bàn giao. Mốc vận hành không thay thế chính sách của nền tảng hoặc quyền người dùng. Nếu cờ đang vận hành khác tài liệu cũ, lưu cả hai giá trị và xác định chủ sở hữu trước khi đổi.</p>
+</section>

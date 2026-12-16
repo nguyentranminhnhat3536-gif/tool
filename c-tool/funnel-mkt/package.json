@@ -1,0 +1,12 @@
+{
+  "name": "funnel-marketing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống 8 Agent thu lead — công cụ phụ trợ cho Agent ⑤ /quatang",
+  "scripts": {
+    "pdf": "node scripts/html-to-pdf.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

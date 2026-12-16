@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chưa xong — vào nhóm kín</title>
+  <style>
+    :root { --ink:#18212b; --muted:#586574; --brand:#0b6e69; --wash:#f0f7f6; --line:#d8e4e2; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:680px; padding:48px 20px 64px; margin:auto; text-align:center; } .tick { color:var(--brand); font-size:2.6rem; } h1 { font-size:clamp(2rem,7vw,3.2rem); line-height:1.1; letter-spacing:-.04em; margin:8px 0 16px; }
+    .sub { color:var(--muted); } .card { margin:28px 0; padding:24px; background:var(--wash); border-radius:16px; text-align:left; } h2 { font-size:1.3rem; margin:0 0 10px; } ul { margin:0; padding-left:1.25rem; } li { margin:10px 0; }
+    .button { display:block; padding:15px; border-radius:9px; background:var(--brand); color:#fff; font-weight:750; text-decoration:none; text-align:center; } .qr { width:180px; height:180px; margin:24px auto 8px; display:block; object-fit:contain; }
+    .fine { font-size:.9rem; color:var(--muted); } .confirm { margin-top:22px; background:white; color:var(--brand); border:1px solid var(--brand); cursor:pointer; font:700 1rem inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1>Chưa xong — còn một bước nữa</h1>
+    <p class="sub">{{TEN_QUA}} đã được gửi vào email. Vào nhóm kín để nhận phần tiếp theo cùng {{NHOM_KHACH}}.</p>
+    <div class="card"><h2>Vào nhóm, anh/chị có thêm</h2><ul><li>{{MOI_1_CO_THAT}}</li><li>{{MOI_2_CO_THAT}}</li><li>{{MOI_3_CO_THAT}}</li></ul></div>
+    <a class="button" href="{{LINK_NHOM_DA_THU}}" target="_blank" rel="noopener">Vào nhóm kín ngay</a>
+    <img class="qr" src="{{QR_CUNG_LINK_NHOM}}" alt="Quét mã để vào nhóm kín">
+    <p class="fine">Mở trên máy tính? Quét mã này bằng điện thoại. Nhóm dành cho {{CAU_LOAI_TRU_THEO_DO_HOP}}.</p>
+    <a class="button confirm" href="{{LINK_XAC_NHAN_DA_VAO_NHOM}}">Tôi đã vào nhóm</a>
+    <p class="fine">Bấm xác nhận để chúng tôi không nhắc lại sau 24 giờ.</p>
+  </main>
+</body>
+</html>

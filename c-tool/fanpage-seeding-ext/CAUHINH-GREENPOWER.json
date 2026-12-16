@@ -1,0 +1,80 @@
+{
+  "version": "2.0.0",
+  "exportedAt": "2026-12-11T05:11:37.613Z",
+  "settings": {
+    "mode": "semi_auto",
+    "requirePageProfile": true,
+    "enableSelfCheck30m": true,
+    "allowPhoneInComment": false,
+    "showFloatingDock": true,
+    "aiProvider": "spintax",
+    "minPostComments": 3,
+    "maxPerDay": 10,
+    "maxPerHour": 3,
+    "maxPostPerDay": 3,
+    "maxSharePerDay": 5,
+    "maxBumpPerDay": 5,
+    "minGapSecs": 60,
+    "maxGapSecs": 180,
+    "activeStartHour": 8,
+    "activeEndHour": 21,
+    "activeEndMin": 30,
+    "protectedPageKeywords": [
+      "green power",
+      "heybay",
+      "tổng đại lý vé máy bay heybay",
+      "heysoft"
+    ],
+    "includeKeywords": [
+      "cosse",
+      "cáp ABC",
+      "đầu cáp",
+      "FCO",
+      "cầu chì tự rơi",
+      "LA chống sét",
+      "trung thế",
+      "hạ thế",
+      "trạm biến áp",
+      "nghiệm thu",
+      "TCVN",
+      "IEC 61238",
+      "M&E",
+      "tủ điện",
+      "néo chằng",
+      "elbow 24kV",
+      "EVN",
+      "thi công điện",
+      "vật tư điện"
+    ],
+    "excludeKeywords": [
+      "tuyển dụng",
+      "tuyển thợ",
+      "việc làm",
+      "cho thuê",
+      "sang nhượng",
+      "bán nhà",
+      "bất động sản",
+      "phong thủy",
+      "vay tiền",
+      "lô đề",
+      "tử vi",
+      "bói",
+      "mua bán điện thoại"
+    ],
+    "pagePersona": "Green Power Sài Gòn — chuyên cung cấp thiết bị & phụ kiện lưới điện trung–hạ thế (0.6kV–500kV) đạt chuẩn TCVN/IEC 61238, TCCS 09:2021/EVN, đầy đủ hồ sơ CO/CQ, nghiệm thu một lần đạt ngay. Giọng điệu như một kỹ sư điện đàn anh: chắc kỹ thuật, nói thẳng, thực chiến, ưu tiên chia sẻ kiến thức và cảnh báo an toàn cho anh em thợ điện, nhà thầu M&E, kỹ sư trạm biến áp. Luôn cho giá trị kỹ thuật trước, mời liên hệ nhẹ nhàng sau. Không nói quá, không spam, không giật tít. Xưng \"mình/bên mình\", gọi khách là \"anh em\".",
+    "spintaxTemplates": [
+      "{Chuẩn bài luôn|Quá chuẩn|Chính xác|Đúng thực tế thi công|Kinh nghiệm hay} {anh ơi|đó anh|nha anh em}. {Bên mình gặp ca này suốt|Thợ làm trạm hay dính lỗi này|Đúng cái nhiều anh em mắc phải}.",
+      "{Thông tin hữu ích|Hay quá|Cảm ơn anh đã chia sẻ|Lưu lại ngay}. {Áp dụng dần cho công trình|Đúng cái đang cần|Anh em mới vào nghề rất nên đọc}.",
+      "{Vụ ép cosse nhôm – đồng|Cái FCO nổ dây chì|Đầu cáp trung thế|Nghiệm thu điện lực} này {đúng là ám ảnh|nhiều người làm sai|phải chuẩn mới ăn}{.|, anh nhỉ.}",
+      "{Theo dõi anh học hỏi thêm|Hóng bài kỹ thuật|Ngồi hóng cao nhân|Đánh dấu học dần nha}{.|!}",
+      "{Chuẩn kỹ thuật là trên hết|An toàn điện đặt lên đầu|Làm đúng quy trình là yên tâm}{.|!} {Ham rẻ hàng trôi nổi là trả giá|Tiếc tiền vật tư chuẩn là hỏng việc|Sai một ly đi một dặm}.",
+      "{Góc nhìn hay|Bài viết chất lượng|Đáng để anh em suy ngẫm}{.|!} {Làm nghề này cẩn thận không bao giờ thừa|Chuẩn hồ sơ CO/CQ vẫn là yên tâm nhất}."
+    ],
+    "shareCaptionTemplates": [
+      "{Chia sẻ anh em bài hữu ích|Bài đáng đọc cho thợ điện|Lưu lại cho anh em M&E} — {kiến thức vật tư & an toàn điện|kinh nghiệm thi công thực chiến}. {Green Power Sài Gòn|Vật tư đúng chuẩn – nghiệm thu một lần.}"
+    ],
+    "bumpTemplates": [
+      "{Up cho anh em cần nha|Đẩy lại cho ai đang tìm vật tư|Lên cho anh em mới vào nghề}{!|.} {Cần tư vấn kỹ thuật cứ nhắn|Bảng giá + CO/CQ inbox nhé|Hàng sẵn kho giao ngay}."
+    ]
+  }
+}

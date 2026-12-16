@@ -1,0 +1,26 @@
+# NỘI DUNG BÌNH LUẬN — sửa file này, rồi khởi động lại server (chạy `node index.js --check` để xem thử).
+#
+# Cách viết:
+#   - Mỗi mẫu cách nhau bằng MỘT dòng chỉ có ba dấu gạch:  ---
+#   - Một mẫu có thể xuống dòng nhiều lần (xuống dòng được giữ nguyên trong bình luận).
+#   - Dòng bắt đầu bằng "# " (dấu # + khoảng trắng) là ghi chú, sẽ bị bỏ qua.
+#     (Hashtag như #HeyBay viết liền, không có khoảng trắng sau # thì vẫn là nội dung.)
+#
+# Cú pháp trong mẫu:
+#   {a|b|c}     chọn ngẫu nhiên 1 phương án mỗi lần đăng; lồng nhau được: {a|{b|c}}
+#   {{SĐT}}     số điện thoại từ biến PHONE trong .env
+#   {{ZALO}}    liên kết/số Zalo từ biến ZALO trong .env
+#   @[PAGE_ID]  tag CHÍNH Page (tự đổi thành @[<id thật>]); nếu Facebook không nhận tag, phần tag sẽ biến mất
+#
+# Bắt buộc: MỌI nhánh của mỗi mẫu đều phải còn thẻ @[PAGE_ID] và SĐT hoặc Zalo.
+# Server kiểm điều này lúc khởi động và từ chối chạy nếu sai (nên không đăng nhầm bình luận thiếu thông tin).
+# Quy định ảnh/nội dung brand: xem ..\CONTENT-CMT-BRAND-HEYBAY.md (bản code này CHƯA đính kèm ảnh vào bình luận).
+#
+# Mẹo: thêm nhiều mẫu + nhiều phương án {a|b} để các bình luận không giống hệt nhau
+# (Facebook có thể từ chối nội dung lặp — lỗi #506).
+
+@[PAGE_ID] {bên mình canh vé & combo tuyến này cho cả nhà nha|lo vé khứ hồi + khách sạn tiết kiệm tới 30%}. {Cần báo giá nhanh|Muốn chốt vé} gọi/Zalo {{SĐT}} ({{ZALO}}) — hỗ trợ đổi/hoàn & check-in 24/7.
+---
+Cần vé tuyến nào nhắn @[PAGE_ID] nhé — {có cảnh báo vé rẻ realtime|báo giá nhanh, xuất hoá đơn VAT đầy đủ}. Hotline/Zalo {{SĐT}} ({{ZALO}}).
+---
+{Đi công tác cần hoá đơn VAT|Cần giữ chỗ sớm mùa cao điểm} thì @[PAGE_ID] lo trọn: vé + VAT + đổi hoàn cấp tốc 24/7. Gọi/Zalo {{SĐT}} ({{ZALO}}).

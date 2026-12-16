@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fanpage &amp; Group Marketing Safe (Thay Zoo)</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" class="logo" alt="Logo" />
+      <div>
+        <h1>Page &amp; Group Safe v2</h1>
+        <p class="sub">Thay Zoo Page + Zoo Nhóm · 7 lớp chống die</p>
+      </div>
+    </div>
+    <div class="row-gap">
+      <button id="btnOpenFullPanel" class="btn btn-primary btn-sm" title="Mở Bảng Điều Khiển Toàn Màn Hình">🖥️ Panel Lớn</button>
+      <button id="btnOpenPopupWin" class="btn btn-ghost btn-sm" title="Tách cửa sổ nổi rời">🪟</button>
+      <button id="btnStopAll" class="btn btn-danger btn-sm" title="Dừng khẩn cấp toàn bộ hàng đợi">⏹ STOP</button>
+    </div>
+  </header>
+
+  <section id="identityCard" class="card identity-card neutral">
+    <div class="row-between">
+      <div class="minw0">
+        <div id="identityBadge" class="badge">Đang kiểm tra tab Facebook...</div>
+        <div id="identityName" class="id-name">—</div>
+      </div>
+      <button id="btnRefreshId" class="btn btn-ghost btn-xs">Kiểm tra</button>
+    </div>
+    <div id="identityHint" class="hint">Mở facebook.com bằng Via phụ / Fanpage vệ tinh (KHÔNG dùng Page chính).</div>
+  </section>
+
+  <section class="stats-bar">
+    <div class="stat">
+      <span class="stat-label">Hôm nay</span>
+      <strong id="statToday">0 / 6</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Giờ này</span>
+      <strong id="statHour">0 / 2</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Hàng đợi</span>
+      <strong id="statQueue">0</strong>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Nghỉ kế</span>
+      <strong id="statCooldown">Sẵn sàng</strong>
+    </div>
+  </section>
+
+  <div id="statusLine" class="status-line">Sẵn sàng.</div>
+
+  <nav class="tabs tabs-6">
+    <button class="tab active" data-tab="queue">1. Hàng đợi &amp; CMT</button>
+    <button class="tab" data-tab="pages">2. Fanpage (<span id="cntPages">0</span>)</button>
+    <button class="tab" data-tab="campaigns">3. Share &amp; Đăng</button>
+    <button class="tab" data-tab="leads">4. Quét Khách</button>
+    <button class="tab" data-tab="config">5. AI &amp; Chống Die</button>
+    <button class="tab" data-tab="history">6. Nhật ký</button>
+  </nav>
+
+  <!-- ==================== TAB 1: HÀNG ĐỢI & CMT SEEDING ==================== -->
+  <main id="tab-queue" class="tab-panel active">
+    <div class="card">
+      <div class="row-between">
+        <strong>Chế độ chạy</strong>
+        <div class="seg">
+          <button id="modeSemi" class="seg-btn active" type="button">Bán tự động</button>
+          <button id="modeAuto" class="seg-btn" type="button">Tự động</button>
+        </div>
+      </div>
+      <div id="autoControls" class="row-gap mt8 hidden">
+        <button id="btnStartAuto" class="btn btn-primary grow">🚀 Bật hàng đợi Tự động an toàn</button>
+      </div>
+      <p class="tiny mt6">
+        Tất cả lệnh (CMT, Share Page/Nhóm, Đăng bài, Up tin) đều dồn về hàng đợi chung, tự đổi Fanpage &amp; giãn nhịp an toàn.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <strong>Seeding CMT bài &gt; <span id="lblMinCmt">5</span> bình luận</strong>
+        <button id="btnScanTab" class="btn btn-primary btn-xs">🔎 Quét bài trên tab</button>
+      </div>
+      <textarea id="txtCmtLinks" rows="2" placeholder="Hoặc dán link bài viết / Reels muốn đi CMT (mỗi dòng 1 link)..."></textarea>
+      <label class="chk mt6">
+        <input type="checkbox" id="chkRotateCmtPages" /> Luân phiên các Fanpage vệ tinh đã tích chọn (tắt = dùng Page đang mở)
+      </label>
+      <div class="row-gap mt6">
+        <button id="btnAddCmtLinks" class="btn btn-secondary btn-xs">➕ Thêm link CMT</button>
+        <button id="btnClearQueue" class="btn btn-ghost btn-xs">🧹 Xóa hàng đợi</button>
+      </div>
+    </div>
+
+    <div id="draftBox" class="card draft-card hidden">
+      <div class="row-between">
+        <strong id="draftTitle">✍️ Duyệt trước khi thực thi</strong>
+        <span id="draftMeta" class="tiny"></span>
+      </div>
+      <div id="draftSnippet" class="snippet-preview"></div>
+      <textarea id="txtDraft" rows="3" placeholder="Nội dung sẽ gửi..."></textarea>
+      <label id="wrapSemiLike" class="chk mt6">
+        <input type="checkbox" id="chkSemiLike" /> Thả Thích bài viết trước khi bình luận
+      </label>
+      <div class="row-gap mt8">
+        <button id="btnRedraft" class="btn btn-ghost btn-xs">🔄 Viết lại</button>
+        <button id="btnFillOnly" class="btn btn-secondary btn-xs">📝 Chỉ điền sẵn</button>
+        <button id="btnFillAndSend" class="btn btn-primary btn-xs grow">✅ Thực thi an toàn</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <strong>Hàng đợi tác vụ (<span id="queueCountLbl">0</span>)</strong>
+      </div>
+      <div id="queueList" class="list-box"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 2: QUẢN LÝ FANPAGE & TẠO PAGE ==================== -->
+  <main id="tab-pages" class="tab-panel">
+    <div class="card">
+      <div class="row-between">
+        <strong>Danh sách Fanpage của Via</strong>
+        <button id="btnScanPages" class="btn btn-primary btn-xs">🔎 Quét Fanpage</button>
+      </div>
+      <p class="tiny mt6">Tích chọn các Page vệ tinh muốn chạy Share / Đăng bài / CMT luân phiên. Page chính tự động bị khóa bảo vệ.</p>
+      <div class="row-gap mt6">
+        <button id="btnSelectAllPages" class="btn btn-ghost btn-xs">☑️ Chọn tất cả vệ tinh</button>
+        <button id="btnDeselectAllPages" class="btn btn-ghost btn-xs">☐ Bỏ chọn</button>
+      </div>
+      <div id="pagesList" class="list-box mt6"></div>
+      <textarea id="txtManualPages" rows="2" class="mt8" placeholder="Thêm thủ công: Tên Page | https://www.facebook.com/... (mỗi dòng 1 Page)"></textarea>
+      <button id="btnAddManualPages" class="btn btn-secondary btn-xs mt6">➕ Thêm Fanpage thủ công</button>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <strong>✨ Hỗ trợ Tạo Fanpage mới an toàn</strong>
+        <span class="pill warn">Tối đa 2/ngày</span>
+      </div>
+      <p class="tiny mt6">Mỗi dòng: <code>Tên Page | Danh mục | Mô tả ngắn</code>. Bấm "Điền form Page kế" để mở trang tạo &amp; tự điền, bạn kiểm 1s rồi bấm Tạo.</p>
+      <textarea id="txtCreatePages" rows="3" placeholder="Kinh Nghiệm Bay Quốc Tế | Công ty du lịch | Chia sẻ kinh nghiệm bay và hành lý&#10;Góc Du Lịch Tự Túc | Trang web du lịch | Tổng hợp lịch trình du lịch thực tế"></textarea>
+      <div class="row-gap mt6">
+        <button id="btnAddCreatePages" class="btn btn-secondary btn-xs">➕ Nạp danh sách tạo</button>
+        <button id="btnFillNextPage" class="btn btn-primary btn-xs grow">✨ Điền form Page kế tiếp</button>
+      </div>
+      <div id="pageCreateList" class="list-box mt6"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 3: SHARE BÀI, ĐĂNG NHÓM & UP TIN ==================== -->
+  <main id="tab-campaigns" class="tab-panel">
+    <!-- Kho nhóm -->
+    <div class="card">
+      <div class="row-between">
+        <strong>Kho Nhóm Facebook (<span id="cntGroups">0</span>)</strong>
+        <button id="btnScanGroups" class="btn btn-primary btn-xs">🔎 Quét nhóm đã join</button>
+      </div>
+      <div class="row-gap mt6">
+        <input id="inpGroupCat" type="text" class="grow" placeholder="Nhãn nhóm (vd: Du lịch, Du học...)" value="Du lịch" />
+      </div>
+      <textarea id="txtManualGroups" rows="2" class="mt6" placeholder="Hoặc dán thêm link nhóm: Tên nhóm | https://www.facebook.com/groups/..."></textarea>
+      <div class="row-gap mt6">
+        <button id="btnAddManualGroups" class="btn btn-secondary btn-xs">➕ Thêm nhóm</button>
+        <select id="selGroupFilter" class="grow" style="margin:0;width:auto;min-width:110px;">
+          <option value="all">Tất cả nhãn nhóm</option>
+        </select>
+        <button id="btnSelectAllGroups" class="btn btn-ghost btn-xs">☑️</button>
+        <button id="btnDeselectAllGroups" class="btn btn-ghost btn-xs">☐</button>
+      </div>
+      <div id="groupsList" class="list-box list-sm mt6"></div>
+    </div>
+
+    <!-- Share bài / Reels -->
+    <div class="card">
+      <strong>📣 Share Bài viết / Reels (Chống spam phối hợp ≥15p)</strong>
+      <label class="field mt6">
+        <span>Chế độ Share</span>
+        <select id="selShareMode">
+          <option value="feed">Share lên Tường từng Fanpage vệ tinh đã tích chọn</option>
+          <option value="group">Share vào từng Group đã tích chọn (luân phiên Page)</option>
+        </select>
+      </label>
+      <textarea id="txtShareUrls" rows="2" placeholder="Dán link bài viết / Reels gốc cần Share (mỗi dòng 1 link)..."></textarea>
+      <textarea id="txtShareCaption" rows="2" class="mt6" placeholder="Caption Share hỗ trợ Spin-text {A|B|C} (để trống = dùng AI/mẫu mặc định)"></textarea>
+      <label class="chk mt6">
+        <input type="checkbox" id="chkShareAi" checked /> Nhờ AI viết biến thể caption khác nhau cho từng Page/Nhóm
+      </label>
+      <button id="btnBuildShare" class="btn btn-primary full mt8">📣 Tạo lệnh Share vào Hàng đợi</button>
+    </div>
+
+    <!-- Đăng bài hàng loạt -->
+    <div class="card">
+      <strong>📝 Đăng bài hàng loạt (Unique SHA-256 ảnh)</strong>
+      <label class="field mt6">
+        <span>Nơi đăng</span>
+        <select id="selPostMode">
+          <option value="groups">Đăng vào các Group đã tích chọn</option>
+          <option value="pages">Đăng lên Tường các Fanpage vệ tinh đã tích chọn</option>
+        </select>
+      </label>
+      <textarea id="txtPostContent" rows="4" placeholder="Nội dung bài viết (hỗ trợ {Spin 1|Spin 2} hoặc bật AI viết lại biến thể mới cho mỗi nơi đăng)..."></textarea>
+      <label class="field mt6">
+        <span>Đính kèm ảnh (tối đa 4 ảnh — tự biến đổi hash mỗi lần đăng)</span>
+        <input id="inpPostImages" type="file" accept="image/*" multiple />
+      </label>
+      <div id="imgPreviewCount" class="tiny">Chưa chọn ảnh.</div>
+      <label class="chk mt6">
+        <input type="checkbox" id="chkPostAi" /> Nhờ AI viết lại câu chữ khác nhau cho mỗi nhóm/Page
+      </label>
+      <button id="btnBuildPost" class="btn btn-secondary full mt8">📝 Tạo lệnh Đăng bài vào Hàng đợi</button>
+    </div>
+
+    <!-- Up tin tự động -->
+    <div class="card">
+      <div class="row-between">
+        <strong>⬆️ Up tin tự động (Auto Bump)</strong>
+        <button id="btnPullBumpFromHist" class="btn btn-ghost btn-xs">📥 Lấy từ Nhật ký</button>
+      </div>
+      <textarea id="txtBumpUrls" rows="2" class="mt6" placeholder="Dán danh sách link bài đã đăng trong Group muốn Up tin..."></textarea>
+      <input id="inpBumpTpl" type="text" class="mt6" placeholder="Mẫu câu Up tin (để trống = dùng mẫu Spin mặc định)" />
+      <label class="chk mt6">
+        <input type="checkbox" id="chkRotateBumpPages" /> Luân phiên các Fanpage vệ tinh đã tích chọn khi Up tin
+      </label>
+      <div class="row-gap mt6">
+        <button id="btnBuildBump" class="btn btn-secondary btn-xs grow">⬆️ Nạp lệnh Up tin</button>
+        <button id="btnRequeueBumps" class="btn btn-ghost btn-xs">🔁 Chạy lại Up tin cũ</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 4: QUÉT KHÁCH TỪ BÌNH LUẬN ==================== -->
+  <main id="tab-leads" class="tab-panel">
+    <div class="card">
+      <strong>🧲 Quét khách tương tác từ bình luận (100% Chỉ Đọc)</strong>
+      <p class="tiny mt6">Mở bất kỳ bài viết đông bình luận nào trên Facebook (bài đối thủ, bài chạy Ads, bài hỏi dịch vụ) rồi bấm nút dưới để trích xuất Tên, UID/Link FB, Nội dung, SĐT và Email.</p>
+      <div class="row-gap mt8">
+        <label class="tiny">Số lần bung "Xem thêm":</label>
+        <input id="inpMaxExpand" type="number" min="1" max="6" value="4" style="width:64px;margin:0;" />
+        <button id="btnScanLeads" class="btn btn-primary btn-xs grow">🧲 Quét bài đang mở</button>
+      </div>
+      <div class="row-gap mt8">
+        <button id="btnExportLeadsCsv" class="btn btn-secondary btn-xs grow">⬇️ Xuất CSV Khách (<span id="cntLeads">0</span>)</button>
+        <button id="btnClearLeads" class="btn btn-ghost btn-xs">🧹 Xóa</button>
+      </div>
+      <div id="leadsList" class="list-box mt8"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 5: AI & 7 LỚP CHỐNG DIE ==================== -->
+  <main id="tab-config" class="tab-panel">
+    <div class="card">
+      <strong>🤖 Cấu hình AI &amp; Kho mẫu Spin-text</strong>
+      <label class="field mt6">
+        <span>Nguồn AI soạn nội dung</span>
+        <select id="selProvider">
+          <option value="ai_pool">AI Pool Local trên máy (127.0.0.1:18720 — miễn phí)</option>
+          <option value="gemini">Google Gemini API</option>
+          <option value="openai">OpenAI / Endpoint tương thích</option>
+          <option value="spintax">Chỉ dùng Mẫu Spin-text (offline)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Endpoint (AI Pool / OpenAI)</span>
+        <input id="inpEndpoint" type="text" />
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span>Model</span>
+          <input id="inpModel" type="text" />
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <input id="inpApiKey" type="password" placeholder="Trống nếu AI Pool" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Phong cách / Ngách của dàn Fanpage vệ tinh</span>
+        <textarea id="txtPersona" rows="2"></textarea>
+      </label>
+      <label class="field">
+        <span>Mẫu Spin-text CMT (mỗi dòng 1 mẫu, dùng {A|B|C})</span>
+        <textarea id="txtSpintax" rows="3"></textarea>
+      </label>
+      <label class="field">
+        <span>Từ khóa mục tiêu CMT (trống = nhận mọi bài VN)</span>
+        <input id="inpIncludeKw" type="text" placeholder="du lịch, vé máy bay, visa, du học" />
+      </label>
+      <label class="field">
+        <span>Từ khóa né nhạy cảm</span>
+        <textarea id="txtExcludeKw" rows="2"></textarea>
+      </label>
+      <button id="btnTestAi" class="btn btn-secondary btn-xs full mt6">🔌 Kiểm tra kết nối AI ngay</button>
+    </div>
+
+    <div class="card">
+      <strong>🔒 7 Lớp Khóa Chống Die (Trần cứng bảo vệ tài khoản)</strong>
+      <div class="grid2 mt8">
+        <label class="field"><span>Lọc bài trên X CMT</span><input id="inpMinComments" type="number" min="0" max="500" /></label>
+        <label class="field"><span>Trần CMT/ngày (≤12)</span><input id="inpMaxDay" type="number" min="1" max="12" /></label>
+        <label class="field"><span>Trần Share/ngày (≤10)</span><input id="inpMaxShareDay" type="number" min="1" max="10" /></label>
+        <label class="field"><span>Trần Đăng bài/ngày (≤10)</span><input id="inpMaxPostDay" type="number" min="1" max="10" /></label>
+        <label class="field"><span>Trần Up tin/ngày (≤10)</span><input id="inpMaxBumpDay" type="number" min="1" max="10" /></label>
+        <label class="field"><span>Trần tổng/giờ (≤3)</span><input id="inpMaxHour" type="number" min="1" max="3" /></label>
+        <label class="field"><span>Cách nhau cùng link Share (giây, ≥900)</span><input id="inpShareGap" type="number" min="900" max="7200" /></label>
+        <label class="field"><span>Nghỉ tối thiểu (giây, ≥180)</span><input id="inpMinGap" type="number" min="180" max="1800" /></label>
+        <label class="field"><span>Nghỉ tối đa (giây)</span><input id="inpMaxGap" type="number" min="210" max="1800" /></label>
+        <label class="field"><span>Giờ bắt đầu chạy</span><input id="inpStartHour" type="number" min="6" max="22" /></label>
+        <label class="field"><span>Giờ ngủ đêm</span><input id="inpEndHour" type="number" min="8" max="23" /></label>
+      </div>
+      <label class="field mt6">
+        <span>Khi bấm icon Extension trên Chrome</span>
+        <select id="selIconOpenMode">
+          <option value="full_panel">Mở thẳng Panel Toàn Màn Hình</option>
+          <option value="sidepanel">Mở Side Panel cạnh Facebook</option>
+        </select>
+      </label>
+      <label class="chk mt6"><input type="checkbox" id="chkShowFloatingDock" /> Hiện thanh điều khiển nổi góc dưới phải Facebook</label>
+      <label class="chk mt6"><input type="checkbox" id="chkRequirePage" /> Bắt buộc đang ở chế độ Fanpage (chặn nick cá nhân)</label>
+      <label class="chk mt6"><input type="checkbox" id="chkSelfCheck" /> Tự check sống CMT sau 30p (mất 2 bài liên tiếp tự dừng)</label>
+      <label class="chk mt6"><input type="checkbox" id="chkAllowPhone" /> Cho phép SĐT trong CMT (khuyên TẮT để né lọc spam)</label>
+      <label class="field mt8">
+        <span>Danh sách tên Fanpage CHÍNH CẤM CHẠY (phân cách dấu phẩy)</span>
+        <textarea id="txtProtectedPages" rows="2"></textarea>
+      </label>
+      <button id="btnSaveAllConfig" class="btn btn-primary full mt8">💾 Lưu toàn bộ AI &amp; Khóa Chống Die</button>
+    </div>
+
+    <div id="lockCard" class="card lock-card hidden">
+      <strong>🛑 Cầu dao đang kích hoạt</strong>
+      <div id="lockList" class="tiny mt6"></div>
+      <button id="btnUnlockAll" class="btn btn-danger btn-xs mt8">🔓 Gỡ khóa cầu dao (chỉ bấm sau khi kiểm tra an toàn)</button>
+    </div>
+
+    <div class="card">
+      <strong>📦 Sao lưu / Chuyển sang Chrome hoặc máy khác</strong>
+      <div class="row-gap mt6">
+        <button id="btnExportBackup" class="btn btn-ghost btn-xs grow">⬇️ Tải file Backup JSON</button>
+        <label class="btn btn-ghost btn-xs grow" style="text-align:center;">
+          ⬆️ Nạp Backup JSON
+          <input id="inpImportBackup" type="file" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 6: NHẬT KÝ & BÁO CÁO CSV ==================== -->
+  <main id="tab-history" class="tab-panel">
+    <div class="card">
+      <div class="row-between">
+        <strong>Nhật ký chiến dịch</strong>
+        <div class="row-gap">
+          <button id="btnCheckNow" class="btn btn-ghost btn-xs">🔍 Check 30p</button>
+          <button id="btnExportCsv" class="btn btn-primary btn-xs">⬇️ Xuất CSV</button>
+        </div>
+      </div>
+      <select id="selHistFilter" class="mt6">
+        <option value="all">Tất cả hoạt động</option>
+        <option value="comment">Chỉ Seeding CMT</option>
+        <option value="share">Chỉ Share Bài / Reels</option>
+        <option value="group_post">Chỉ Đăng bài Nhóm / Page</option>
+        <option value="bump">Chỉ Up tin (Bump)</option>
+      </select>
+      <div id="historyList" class="list-box mt8"></div>
+    </div>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

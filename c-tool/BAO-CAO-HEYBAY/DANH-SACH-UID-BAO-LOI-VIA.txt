@@ -1,0 +1,79 @@
+TỔNG HỢP UID TÀI KHOẢN VIA BỊ BLOCK / CHECKPOINT (ĐỂ BÁO BẢO HÀNH)
+Xuất lúc: 03/12/2026 07:51 ICT
+Lưu ý: Hệ thống chỉ lưu mã lô nội bộ (batch), KHÔNG lưu mã đơn mua trên web bán via.
+       Bạn điền mã đơn mua hàng tương ứng với từng lô bên dưới khi gửi bảo hành.
+================================================================================
+
+1) LÔ 24 ACC (mã lô nội bộ: vn-via-full-24) — BỊ BLOCK: 19 / 24 ACC
+   Mã đơn mua hàng: [ĐIỀN MÃ ĐƠN LÔ 24 ACC]
+--------------------------------------------------------------------------------
+01. 61596414967876 | Kim Ngọc Minh | acc06 | 02/12/2026 13:32 | Dính 282 ở cuối phiên cào bản crawler cũ lúc 11:59 — tự động chuyển sang acc08..acc16 sạch
+02. 61596261705113 | Mạc Hồng Hoa | Loại đợt sớm (trước 20:44 ngày 02/12 — checkpoint/lỗi đăng nhập)
+03. 61596596850443 | Bùi Mai Hương | Loại đợt sớm (trước 20:44 ngày 02/12 — checkpoint/lỗi đăng nhập)
+04. 61596321192287 | Phí Kim Ánh | Loại đợt sớm (trước 20:44 ngày 02/12 — checkpoint/lỗi đăng nhập)
+05. 61596213526592 | Quách Thanh Ðoàn | acc07 | 02/12/2026 13:32 | Dính 282 từ đợt quét Hộp thư cũ lúc 11:22 — tự động chuyển sang acc08..acc16 sạch
+06. 61596780801994 | Nghiêm Quý Vĩnh | acc17 | 02/12/2026 14:03 | Cào B2B (job-1796194837-77529-1) gặp chặn/checkpoint/hết phiên
+07. 61596329051300 | Phùng Thiên Mỹ | acc08 | 02/12/2026 16:54 | Gặp checkpoint/giới hạn khi đọc nhóm lúc 16:38 (warm.log) — tự khóa + nghỉ nguội IP #4 4 tiếng
+08. 61596272444452 | Mạch Tuấn Việt | acc18 | 02/12/2026 20:44 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+09. 61596482495293 | Triệu Khánh Chi | acc09 | 02/12/2026 20:50 | Hết phiên đăng nhập (mất cookie c_user/xs) — tự động chuyển acc!
+10. 61596286453917 | Đoàn Việt Duy | acc19 | 03/12/2026 00:46 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+11. 61596781402261 | Hồ Ðông Dương | acc10 | 03/12/2026 00:53 | Cảnh báo khi lướt bài IP #4 (warm.log)
+12. 61596457236212 | Lục Tùng Lâm | acc20 | 03/12/2026 04:55 | Cảnh báo khi lướt bài IP #4 (warm.log)
+13. 61596265184399 | Vũ Kiều Thu | acc21 | 02/12/2026 15:24 | Hết phiên đăng nhập (mất cookie c_user/xs) — tự động chuyển acc!
+14. 61596565711851 | Tống Thanh Thủy | acc12 | 02/12/2026 22:47 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+15. 61596257415346 | Phí Khải Hà | acc13 | 02/12/2026 17:24 | Hết phiên đăng nhập (mất cookie c_user/xs) — tự động chuyển acc!
+16. 61596269414479 | Phí Thiên Nương | acc23 | 02/12/2026 17:31 | Hết phiên đăng nhập (mất cookie c_user/xs) — tự động chuyển acc!
+17. 61596711835187 | Triệu Phúc Nguyên | acc14 | 03/12/2026 06:52 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+18. 61596803991111 | Lý Thơ Thơ | acc24 | 02/12/2026 23:26 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+19. 61596824150028 | Tạ Vân Hà | acc16 | 03/12/2026 04:48 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+
+   [COPY NHANH 19 UID LỖI - LÔ 24 ACC]
+61596414967876
+61596261705113
+61596596850443
+61596321192287
+61596213526592
+61596780801994
+61596329051300
+61596272444452
+61596482495293
+61596286453917
+61596781402261
+61596457236212
+61596265184399
+61596565711851
+61596257415346
+61596269414479
+61596711835187
+61596803991111
+61596824150028
+
+================================================================================
+2) LÔ 3 ACC MỚI (mã lô nội bộ: batch-20261202-2048 · nạp 20:50 ngày 02/12) — BỊ BLOCK: 2 / 3 ACC
+   Mã đơn mua hàng: [ĐIỀN MÃ ĐƠN LÔ 3 ACC MỚI]
+--------------------------------------------------------------------------------
+01. 61596388366204 | Đỗ Bích Nga | acc27 | 03/12/2026 02:50 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+02. 61596504130717 | Chung Thủy Tâm | acc28 | 03/12/2026 03:29 | Gặp checkpoint/giới hạn khi đọc nhóm đi comment (warm.log)
+
+   [COPY NHANH 2 UID LỖI - LÔ 3 ACC MỚI]
+61596388366204
+61596504130717
+
+================================================================================
+3) ĐỐI CHIẾU: 6 ACC VIA CHƯA BỊ BLOCK (đang tạm nghỉ, giữ nguyên)
+   - 61596503164425 | Trương Thanh Nhàn | vn-via-full-24
+   - 61596281803904 | Đoàn Phương Ngọc | vn-via-full-24
+   - 61596365200308 | Phùng Kim Phượng | vn-via-full-24
+   - 61596740753823 | Nghiêm Diễm Kiều | vn-via-full-24
+   - 61596479885538 | Lý Ánh Linh | vn-via-full-24
+   - 61596395925556 | Phan Khánh Vi | batch-20261202-2048
+
+================================================================================
+CẬP NHẬT 03/12 09:41 — PHÁT HIỆN THÊM 2 ACC LỖI KHI MỞ LƯỚT GENLOGIN (LÔ vn-via-full-24):
+20. 61596365200308 | Phùng Kim Phượng | acc15 | 03/12/2026 09:37 | Hết phiên đăng nhập (login)
+21. 61596479885538 | Lý Ánh Linh      | acc26 | 03/12/2026 09:41 | Checkpoint/giới hạn ngay khi mở Newsfeed
+   [COPY NHANH 2 UID MỚI LỖI]
+61596365200308
+61596479885538
+
+61596740753823  # acc25 (Nghiêm Diễm Kiều) - checkpoint 282 lúc 09:48 03/12

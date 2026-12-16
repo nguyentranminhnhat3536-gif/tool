@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Tương tác bài đăng Facebook",
+  "version": "1.0.0",
+  "description": "Chọn một bài Facebook và mở nhanh các thao tác Thích, Bình luận, Chia sẻ.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Tương tác bài đăng Facebook",
+    "default_popup": "popup.html"
+  }
+}

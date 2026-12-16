@@ -1,0 +1,16 @@
+{
+  "name": "heybay-auto-comment",
+  "version": "2.0.0",
+  "description": "Webhook server tự bình luận + like bài mới của CHÍNH Fanpage (1 Page, Graph API chính thức, không dependency)",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node index.js --check",
+    "test": "node --test"
+  }
+}
